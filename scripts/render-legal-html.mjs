@@ -15,6 +15,42 @@ function escapeHtml(value) {
     .replaceAll('"', '&quot;')
 }
 
+/** 괄호 밖 쉼표·가운데점·슬래시에서만 끊는다. 항목 나열을 두 줄로 나눈다. */
+function listBreaks(text) {
+  const points = []
+  let depth = 0
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i]
+    if (ch === '(' || ch === '（') depth += 1
+    else if ((ch === ')' || ch === '）') && depth > 0) depth -= 1
+    if (depth > 0) continue
+    if (ch === ',' && text[i + 1] === ' ') points.push({ at: i + 1, skip: 1 })
+    else if (ch === '·') points.push({ at: i, skip: 1 })
+    else if (text.startsWith(' / ', i)) points.push({ at: i, skip: 3 })
+  }
+  return points
+}
+
+function wrapCellHtml(text) {
+  const value = String(text)
+  const points = listBreaks(value)
+  if (points.length === 0) return escapeHtml(value)
+  if (points.length === 1) {
+    const ratio = points[0].at / value.length
+    if (value.length < 22 || ratio < 0.28 || ratio > 0.72) return escapeHtml(value)
+  }
+
+  const mid = value.length / 2
+  let best = points[0]
+  for (const point of points) {
+    if (Math.abs(point.at - mid) < Math.abs(best.at - mid)) best = point
+  }
+  const first = value.slice(0, best.at).trimEnd()
+  const second = value.slice(best.at + best.skip).trimStart()
+  if (!first || !second) return escapeHtml(value)
+  return `${escapeHtml(first)}<br />${escapeHtml(second)}`
+}
+
 function renderTable(block) {
   const colCount = Math.max(
     (block.headers ?? []).length,
@@ -23,14 +59,14 @@ function renderTable(block) {
   )
   const colW = `${(100 / colCount).toFixed(4)}%`
   // 2칸은 화면에 맞추고, 3칸 이상(처리 항목 등)은 칸을 넓혀 표만 가로로 민다.
-  const minColPx = colCount <= 2 ? 0 : 320
+  const minColPx = colCount <= 2 ? 0 : 460
   const tableMin = minColPx ? ` style="min-width:${colCount * minColPx}px"` : ''
   const colgroup = `      <colgroup>\n${Array.from({ length: colCount }, () => `        <col style="width:${colW}" />`).join('\n')}\n      </colgroup>`
-  const head = `      <thead>\n        <tr>\n${(block.headers ?? []).map((cell) => `          <th>${escapeHtml(cell)}</th>`).join('\n')}\n        </tr>\n      </thead>`
+  const head = `      <thead>\n        <tr>\n${(block.headers ?? []).map((cell) => `          <th>${wrapCellHtml(cell)}</th>`).join('\n')}\n        </tr>\n      </thead>`
   const body = `      <tbody>\n${(block.rows ?? [])
     .map(
       (row) =>
-        `        <tr>\n${row.map((cell) => `          <td>${escapeHtml(cell)}</td>`).join('\n')}\n        </tr>`,
+        `        <tr>\n${row.map((cell) => `          <td>${wrapCellHtml(cell)}</td>`).join('\n')}\n        </tr>`,
     )
     .join('\n')}\n      </tbody>`
   return `<div class="table-shell">\n    <table${tableMin}>\n${colgroup}\n${head}\n${body}\n    </table>\n  </div>`

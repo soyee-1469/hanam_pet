@@ -74,7 +74,9 @@
     @media (max-width: 767px) {
       .wrap { padding: 24px 16px 64px; }
       .m-br { display: block; }
-      table.cols-wide { min-width: 1380px; table-layout: fixed; }
+      th, td { padding: 8px 8px; line-height: 1.4; }
+      table.cols-wide { min-width: 720px; table-layout: fixed; }
+      table.cols-wide.cols-5 { min-width: 880px; }
     }
   </style>
 </head>
@@ -89,8 +91,8 @@
 <div class="table-shell">
     <table>
       <colgroup>
-        <col style="width:50.0000%" />
-        <col style="width:50.0000%" />
+        <col style="width:38%" />
+        <col style="width:62%" />
       </colgroup>
       <thead>
         <tr>
@@ -135,9 +137,9 @@
 <div class="table-shell">
     <table class="cols-wide">
       <colgroup>
-        <col style="width:33.3333%" />
-        <col style="width:33.3333%" />
-        <col style="width:33.3333%" />
+        <col style="width:22%" />
+        <col style="width:46%" />
+        <col style="width:32%" />
       </colgroup>
       <thead>
         <tr>
@@ -180,9 +182,9 @@
 <div class="table-shell">
     <table class="cols-wide">
       <colgroup>
-        <col style="width:33.3333%" />
-        <col style="width:33.3333%" />
-        <col style="width:33.3333%" />
+        <col style="width:26%" />
+        <col style="width:37%" />
+        <col style="width:37%" />
       </colgroup>
       <thead>
         <tr>

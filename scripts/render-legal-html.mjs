@@ -53,15 +53,27 @@ function wrapCellHtml(text) {
   return `${escapeHtml(first)}<span class="m-br"></span> ${escapeHtml(second)}`
 }
 
+function colPercents(headers, colCount) {
+  const first = headers[0] ?? ''
+  if (colCount === 3 && (first === '구분' || first === '항목')) {
+    if ((headers[1] ?? '').includes('항목')) return ['22%', '46%', '32%']
+    return ['26%', '37%', '37%']
+  }
+  if (colCount === 2 && first === '목적') return ['38%', '62%']
+  return Array.from({ length: colCount }, () => `${(100 / colCount).toFixed(4)}%`)
+}
+
 function renderTable(block) {
+  const headers = block.headers ?? []
   const colCount = Math.max(
-    (block.headers ?? []).length,
+    headers.length,
     ...(block.rows ?? []).map((row) => row.length),
     1,
   )
-  const colW = `${(100 / colCount).toFixed(4)}%`
-  const wideClass = colCount >= 3 ? ' class="cols-wide"' : ''
-  const colgroup = `      <colgroup>\n${Array.from({ length: colCount }, () => `        <col style="width:${colW}" />`).join('\n')}\n      </colgroup>`
+  const widths = colPercents(headers, colCount)
+  const wideClass =
+    colCount >= 5 ? ' class="cols-wide cols-5"' : colCount >= 3 ? ' class="cols-wide"' : ''
+  const colgroup = `      <colgroup>\n${widths.map((width) => `        <col style="width:${width}" />`).join('\n')}\n      </colgroup>`
   const head = `      <thead>\n        <tr>\n${(block.headers ?? []).map((cell) => `          <th>${wrapCellHtml(cell)}</th>`).join('\n')}\n        </tr>\n      </thead>`
   const body = `      <tbody>\n${(block.rows ?? [])
     .map(
@@ -175,7 +187,9 @@ function page(doc) {
     @media (max-width: 767px) {
       .wrap { padding: 24px 16px 64px; }
       .m-br { display: block; }
-      table.cols-wide { min-width: 1380px; table-layout: fixed; }
+      th, td { padding: 8px 8px; line-height: 1.4; }
+      table.cols-wide { min-width: 720px; table-layout: fixed; }
+      table.cols-wide.cols-5 { min-width: 880px; }
     }
   </style>
 </head>

@@ -33,10 +33,6 @@
     "zebraRows": true,
     "radius": 16
   },
-  "layouts": {
-    "ui": "조항 카드. 좁은 화면은 표 행을 카드로, 넓은 화면은 표.",
-    "doc": "원문 표 구조 유지. 색감은 위 colors/table."
-  },
   "contentFiles": [
     "terms.json",
     "privacy.json",

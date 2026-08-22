@@ -36,13 +36,8 @@
       border: 1.5px solid var(--line);
       background: var(--surface);
     }
-    .doc-table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-      font-size: 13px;
-    }
-    .doc-table th, .doc-table td {
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+    th, td {
       border: 0;
       border-bottom: 1px solid var(--sand);
       border-right: 1px solid var(--sand);
@@ -54,25 +49,15 @@
       overflow-wrap: anywhere;
       word-break: break-word;
     }
-    .doc-table th:last-child, .doc-table td:last-child { border-right: 0; }
-    .doc-table th {
-      background: #7A5B45;
-      color: #fff;
-      font-weight: 800;
-    }
-    .doc-table td { color: var(--secondary); background: var(--surface); }
-    .doc-table td:first-child {
-      color: var(--cocoa);
-      font-weight: 800;
-      background: var(--cream);
-    }
-    .doc-table tbody tr:nth-child(even) td { background: #FBF7F2; }
-    .doc-table tbody tr:nth-child(even) td:first-child { background: #F3E8DC; }
-    .doc-table tbody tr:last-child td { border-bottom: 0; }
+    th:last-child, td:last-child { border-right: 0; }
+    th { background: #7A5B45; color: #fff; font-weight: 800; }
+    td { color: var(--secondary); background: var(--surface); }
+    td:first-child { color: var(--cocoa); font-weight: 800; background: var(--cream); }
+    tbody tr:nth-child(even) td { background: #FBF7F2; }
+    tbody tr:nth-child(even) td:first-child { background: #F3E8DC; }
+    tbody tr:last-child td { border-bottom: 0; }
     footer.meta { margin-top: 24px; color: var(--secondary); font-size: 13px; }
     footer.meta p { margin: 0 0 4px; }
-    @media print { body { background: #fff; } }
-
   </style>
 </head>
 <body>

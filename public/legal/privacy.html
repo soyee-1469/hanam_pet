@@ -36,13 +36,8 @@
       border: 1.5px solid var(--line);
       background: var(--surface);
     }
-    .doc-table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-      font-size: 13px;
-    }
-    .doc-table th, .doc-table td {
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+    th, td {
       border: 0;
       border-bottom: 1px solid var(--sand);
       border-right: 1px solid var(--sand);
@@ -54,25 +49,15 @@
       overflow-wrap: anywhere;
       word-break: break-word;
     }
-    .doc-table th:last-child, .doc-table td:last-child { border-right: 0; }
-    .doc-table th {
-      background: #7A5B45;
-      color: #fff;
-      font-weight: 800;
-    }
-    .doc-table td { color: var(--secondary); background: var(--surface); }
-    .doc-table td:first-child {
-      color: var(--cocoa);
-      font-weight: 800;
-      background: var(--cream);
-    }
-    .doc-table tbody tr:nth-child(even) td { background: #FBF7F2; }
-    .doc-table tbody tr:nth-child(even) td:first-child { background: #F3E8DC; }
-    .doc-table tbody tr:last-child td { border-bottom: 0; }
+    th:last-child, td:last-child { border-right: 0; }
+    th { background: #7A5B45; color: #fff; font-weight: 800; }
+    td { color: var(--secondary); background: var(--surface); }
+    td:first-child { color: var(--cocoa); font-weight: 800; background: var(--cream); }
+    tbody tr:nth-child(even) td { background: #FBF7F2; }
+    tbody tr:nth-child(even) td:first-child { background: #F3E8DC; }
+    tbody tr:last-child td { border-bottom: 0; }
     footer.meta { margin-top: 24px; color: var(--secondary); font-size: 13px; }
     footer.meta p { margin: 0 0 4px; }
-    @media print { body { background: #fff; } }
-
   </style>
 </head>
 <body>
@@ -90,14 +75,14 @@
 <p class="bullet">· 위기상담 연락처 상시 안내 — 서비스 화면 전반에 정신건강 위기상담 등 전문기관 연락처를 상시 노출하여 이용자가 직접 열람·연락할 수 있도록 지원(자동 감지·개입 없음)</p>
 <h2>제2조 (처리하는 개인정보의 항목)</h2>
 <p>센터는 서비스 제공을 위해 다음과 같은 개인정보를 처리합니다.</p>
-<div class="table-shell"><table class="doc-table"><colgroup><col style="width:33.3333%" /><col style="width:33.3333%" /><col style="width:33.3333%" /></colgroup><thead><tr><th>구분</th><th>수집 항목</th><th>수집 시점</th></tr></thead><tbody><tr><td>필수(일반)</td><td>익명 식별자(UID), 8자리 기록 가져오기 번호, 닉네임, 기기정보(OS·모델·앱버전), 서비스 이용기록·접속로그·접속IP</td><td>회원가입, 서비스 이용 과정</td></tr>
+<div class="table-shell"><table><colgroup><col style="width:33.3333%" /><col style="width:33.3333%" /><col style="width:33.3333%" /></colgroup><thead><tr><th>구분</th><th>수집 항목</th><th>수집 시점</th></tr></thead><tbody><tr><td>필수(일반)</td><td>익명 식별자(UID), 8자리 기록 가져오기 번호, 닉네임, 기기정보(OS·모델·앱버전), 서비스 이용기록·접속로그·접속IP</td><td>회원가입, 서비스 이용 과정</td></tr>
 <tr><td>필수(민감정보 — 별도 동의)</td><td>마음일기 감정 태그 및 작성 텍스트, 자가보고식 평가 문항 응답 및 결과 점수, AI 반려동물과의 대화 내용</td><td>각 기능 최초 이용 시</td></tr>
 <tr><td>선택 또는 자동 생성</td><td>앱 내부 알림센터 읽음 여부, 공지 확인 여부</td><td>알림센터 이용 시</td></tr></tbody></table></div>
 <p>서비스는 회원가입 시 휴대전화번호·성명 등 실명 확인이 가능한 정보를 수집하지 않으며, 8자리 기록 가져오기 번호는 계정 복구 목적의 익명 식별 수단으로만 사용됩니다.</p>
 <h2>제3조 (개인정보의 처리 및 보유기간)</h2>
 <p>① 센터는 법령에 따른 개인정보 보유·이용기간 또는 정보주체로부터 개인정보를 수집할 때 동의받은 보유·이용기간 내에서 개인정보를 처리·보유합니다.</p>
 <p>② 각 개인정보 항목의 처리 및 보유기간은 다음과 같습니다.</p>
-<div class="table-shell"><table class="doc-table"><colgroup><col style="width:33.3333%" /><col style="width:33.3333%" /><col style="width:33.3333%" /></colgroup><thead><tr><th>항목</th><th>보유기간</th><th>비고</th></tr></thead><tbody><tr><td>회원 정보(익명 식별자·기록 가져오기 번호·닉네임)</td><td>회원 탈퇴 시까지</td><td>탈퇴 즉시 파기(단, 관계 법령상 보존 의무가 있는 경우 예외)</td></tr>
+<div class="table-shell"><table><colgroup><col style="width:33.3333%" /><col style="width:33.3333%" /><col style="width:33.3333%" /></colgroup><thead><tr><th>항목</th><th>보유기간</th><th>비고</th></tr></thead><tbody><tr><td>회원 정보(익명 식별자·기록 가져오기 번호·닉네임)</td><td>회원 탈퇴 시까지</td><td>탈퇴 즉시 파기(단, 관계 법령상 보존 의무가 있는 경우 예외)</td></tr>
 <tr><td>마음일기·자가보고식 평가 결과·AI 대화기록</td><td>회원 탈퇴 시 또는 이용자가 아래 방법으로 개별 삭제(초기화)한 때까지</td><td>설정 &gt; 기록 관리에서 항목별로 직접 삭제 가능(대화 기록 삭제/마음일기 초기화/마음검사 초기화). 삭제 시 처음 상태로 되돌아가며 복구되지 않음</td></tr>
 <tr><td>서비스 이용기록(접속IP 등)</td><td>3개월</td><td>통신비밀보호법 제15조의2에 따른 보관</td></tr>
 <tr><td>부정이용 방지 기록</td><td>1년</td><td>서비스 부정이용 방지 목적</td></tr></tbody></table></div>
@@ -115,7 +100,7 @@
 <p class="bullet">· 이용자 또는 제3자의 생명·신체·재산상 급박한 위험을 방지하기 위해 필요하다고 인정되나 동의를 받을 수 없는 경우(제14조 참조)</p>
 <h2>제6조 (개인정보처리의 위탁)</h2>
 <p>① 센터는 원활한 서비스 제공을 위해 다음과 같이 개인정보 처리업무를 위탁하고 있으며, 위탁계약 체결 시 「개인정보 보호법」 제26조에 따라 수탁자의 안전성 확보조치, 재위탁 제한, 목적 외 이용·제공 금지 등을 계약서에 명시하고 있습니다.</p>
-<div class="table-shell"><table class="doc-table"><colgroup><col style="width:33.3333%" /><col style="width:33.3333%" /><col style="width:33.3333%" /></colgroup><thead><tr><th>수탁자</th><th>위탁업무 내용</th><th>보유·이용기간</th></tr></thead><tbody><tr><td>맨인블록 주식회사</td><td>HNHP 앱 개발·운영 및 서버·데이터베이스 유지보수 전반</td><td>위탁계약 종료 시 또는 회원 탈퇴 시까지</td></tr>
+<div class="table-shell"><table><colgroup><col style="width:33.3333%" /><col style="width:33.3333%" /><col style="width:33.3333%" /></colgroup><thead><tr><th>수탁자</th><th>위탁업무 내용</th><th>보유·이용기간</th></tr></thead><tbody><tr><td>맨인블록 주식회사</td><td>HNHP 앱 개발·운영 및 서버·데이터베이스 유지보수 전반</td><td>위탁계약 종료 시 또는 회원 탈퇴 시까지</td></tr>
 <tr><td>Google LLC (Firebase)</td><td>회원 인증, 데이터베이스(Firestore) 운영, 서버리스 함수 실행, 앱 이용 통계 분석, 오류 로그 수집</td><td>위탁계약 종료 시 또는 회원 탈퇴 시까지</td></tr>
 <tr><td>OpenAI 및 관련 서비스 제공사(ChatGPT API)</td><td>AI 반려동물 대화 응답 생성 처리</td><td>요청 처리 후 어뷰즈 모니터링 목적으로 최대 30일간 보관 후 자동 삭제</td></tr>
 <tr><td>비앤아이(주)</td><td>이용약관·개인정보처리방침 등 정책 문서 게시용 웹페이지(cmhc.co.kr) 유지관리 — HNHP 앱 자체의 데이터 처리와는 무관</td><td>위탁계약 종료 시까지</td></tr></tbody></table></div>
@@ -123,7 +108,7 @@
 <p>③ AI 반려동물과의 대화 내용은 OpenAI 또는 관련 서비스 제공사의 모델 학습, 파인튜닝, 광고 또는 마케팅 목적으로 활용되지 않으며, AI 응답 생성 및 어뷰즈 모니터링 등 안전 목적을 위해서만 일시적으로 처리될 수 있습니다.</p>
 <h2>제7조 (개인정보의 국외 이전)</h2>
 <p>① 센터는 서비스 운영에 필요한 범위에서 다음과 같이 개인정보를 국외로 이전하고 있습니다.</p>
-<div class="table-shell"><table class="doc-table"><colgroup><col style="width:20.0000%" /><col style="width:20.0000%" /><col style="width:20.0000%" /><col style="width:20.0000%" /><col style="width:20.0000%" /></colgroup><thead><tr><th>이전받는 자</th><th>이전 항목</th><th>이전 국가 / 방법</th><th>이용목적</th><th>보유·이용기간</th></tr></thead><tbody><tr><td>Google LLC</td><td>익명 식별자, 닉네임, 마음일기·자가보고식 평가·대화 기록 등 서비스 이용 데이터</td><td>미국 등 Google 서버 소재국 / 서비스 이용 시점 네트워크 실시간 전송</td><td>클라우드 인프라(Firebase) 운영</td><td>위탁계약 종료 또는 탈퇴 시까지</td></tr>
+<div class="table-shell"><table><colgroup><col style="width:20.0000%" /><col style="width:20.0000%" /><col style="width:20.0000%" /><col style="width:20.0000%" /><col style="width:20.0000%" /></colgroup><thead><tr><th>이전받는 자</th><th>이전 항목</th><th>이전 국가 / 방법</th><th>이용목적</th><th>보유·이용기간</th></tr></thead><tbody><tr><td>Google LLC</td><td>익명 식별자, 닉네임, 마음일기·자가보고식 평가·대화 기록 등 서비스 이용 데이터</td><td>미국 등 Google 서버 소재국 / 서비스 이용 시점 네트워크 실시간 전송</td><td>클라우드 인프라(Firebase) 운영</td><td>위탁계약 종료 또는 탈퇴 시까지</td></tr>
 <tr><td>OpenAI, L.L.C.</td><td>AI 대화 요청 내용(이용자 발화, 대화 맥락)</td><td>미국 / API를 통한 실시간 전송</td><td>AI 응답 생성</td><td>최대 30일(어뷰즈 모니터링 후 자동 삭제, 모델 학습 미활용)</td></tr></tbody></table></div>
 <p>② 이용자는 국외 이전에 동의하지 않을 권리가 있으나, 이 경우 AI 반려동물 대화 등 국외 이전이 필수적인 기능의 이용이 제한될 수 있습니다.</p>
 <p>③ 센터는 「개인정보 보호법」 제28조의8에 따라 국외 이전 시에도 국내에서 처리되는 경우와 동등한 수준으로 개인정보가 보호되도록 관리·감독합니다.</p>
@@ -146,7 +131,7 @@
 <p>② 이용자는 기기 설정을 통해 통계·오류 데이터 수집을 거부할 수 있으며, 다만 이 경우 서비스 오류 대응이 원활하지 않을 수 있습니다.</p>
 <h2>제12조 (개인정보 보호책임자)</h2>
 <p>① 센터는 개인정보 처리에 관한 업무를 총괄하여 책임지고, 정보주체의 불만 처리 및 피해구제 등을 위하여 아래와 같이 개인정보 보호책임자를 지정하고 있습니다.</p>
-<div class="table-shell"><table class="doc-table"><colgroup><col style="width:20.0000%" /><col style="width:20.0000%" /><col style="width:20.0000%" /><col style="width:20.0000%" /><col style="width:20.0000%" /></colgroup><thead><tr><th>성명</th><th>직책</th><th>담당부서</th><th>연락처</th><th>이메일</th></tr></thead><tbody><tr><td>김진현</td><td>팀원</td><td>정신건강증진팀</td><td>031-793-6552 (팩스 031-791-6550)</td><td>hanam@cmhc.co.kr</td></tr></tbody></table></div>
+<div class="table-shell"><table><colgroup><col style="width:20.0000%" /><col style="width:20.0000%" /><col style="width:20.0000%" /><col style="width:20.0000%" /><col style="width:20.0000%" /></colgroup><thead><tr><th>성명</th><th>직책</th><th>담당부서</th><th>연락처</th><th>이메일</th></tr></thead><tbody><tr><td>김진현</td><td>팀원</td><td>정신건강증진팀</td><td>031-793-6552 (팩스 031-791-6550)</td><td>hanam@cmhc.co.kr</td></tr></tbody></table></div>
 <p>② 정보주체는 서비스를 이용하며 발생한 모든 개인정보 보호 관련 문의, 불만처리, 피해구제 등에 관한 사항을 개인정보 보호책임자에게 문의하실 수 있습니다.</p>
 <h2>제13조 (권익침해 구제방법)</h2>
 <p>정보주체는 개인정보 침해로 인한 구제를 받기 위하여 아래 기관에 분쟁해결이나 상담을 신청할 수 있습니다.</p>

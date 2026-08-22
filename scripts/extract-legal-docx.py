@@ -130,7 +130,6 @@ def extract(path: Path) -> dict:
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    catalog = []
     for spec in DOCS:
         src = find_file(spec["match"])
         extracted = extract(src)
@@ -149,25 +148,7 @@ def main() -> None:
         }
         dest = OUT / f"{spec['id']}.json"
         dest.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        catalog.append(
-            {
-                "id": spec["id"],
-                "title": payload["title"],
-                "version": payload["version"],
-                "announcedDate": payload["announcedDate"],
-                "effectiveDate": payload["effectiveDate"],
-                "htmlPath": payload["htmlPath"],
-                "jsonPath": payload["jsonPath"],
-                "sourceFile": spec["sourceFile"],
-            }
-        )
         print("wrote", dest.name, payload["title"], "blocks", len(payload["blocks"]))
-
-    (OUT / "index.json").write_text(
-        json.dumps({"updatedAt": catalog[0]["effectiveDate"], "documents": catalog}, ensure_ascii=False, indent=2)
-        + "\n",
-        encoding="utf-8",
-    )
 
 
 if __name__ == "__main__":

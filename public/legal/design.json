@@ -30,7 +30,7 @@
     "horizontalScroll": true,
     "scrollTarget": "tableOnly",
     "wrapLongText": true,
-    "wrapAt": [", ", "·", " / "],
+    "wrapAt": [", ", "·", " 및 ", " / "],
     "itemTargetLines": 2,
     "keepParenthesesTogether": true,
     "noClip": true,

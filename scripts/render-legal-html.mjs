@@ -15,7 +15,7 @@ function escapeHtml(value) {
     .replaceAll('"', '&quot;')
 }
 
-/** 괄호 밖 쉼표·가운데점·슬래시에서만 끊는다. 항목 나열을 두 줄로 나눈다. */
+/** 괄호 밖 쉼표·가운데점·및·슬래시에서 끊는다. 목적·항목을 두 줄로 나눈다. */
 function listBreaks(text) {
   const points = []
   let depth = 0
@@ -26,6 +26,7 @@ function listBreaks(text) {
     if (depth > 0) continue
     if (ch === ',' && text[i + 1] === ' ') points.push({ at: i + 1, skip: 1 })
     else if (ch === '·') points.push({ at: i, skip: 1 })
+    else if (text.startsWith(' 및 ', i)) points.push({ at: i + 2, skip: 1 })
     else if (text.startsWith(' / ', i)) points.push({ at: i, skip: 3 })
   }
   return points
@@ -37,7 +38,8 @@ function wrapCellHtml(text) {
   if (points.length === 0) return escapeHtml(value)
   if (points.length === 1) {
     const ratio = points[0].at / value.length
-    if (value.length < 22 || ratio < 0.28 || ratio > 0.72) return escapeHtml(value)
+    const minLen = value.includes(' 및 ') || value.includes('·') ? 10 : 22
+    if (value.length < minLen || ratio < 0.25 || ratio > 0.75) return escapeHtml(value)
   }
 
   const mid = value.length / 2

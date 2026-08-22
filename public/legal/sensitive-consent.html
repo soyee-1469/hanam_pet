@@ -35,11 +35,14 @@
       width: 100%;
       max-width: 100%;
       border-radius: 16px;
-      overflow: hidden;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
       border: 1.5px solid var(--line);
       background: var(--surface);
     }
-    table { width: 100%; max-width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
     th, td {
       border: 0;
       border-bottom: 1px solid var(--sand);
@@ -48,9 +51,8 @@
       text-align: center;
       vertical-align: middle;
       white-space: normal;
-      max-width: 0;
-      overflow-wrap: anywhere;
-      word-break: break-word;
+      overflow-wrap: break-word;
+      word-break: keep-all;
     }
     th:last-child, td:last-child { border-right: 0; }
     th { background: #7A5B45; color: #fff; font-weight: 800; }
@@ -72,7 +74,7 @@
 <h2>제1조 (민감정보의 수집·이용 목적)</h2>
 <p>센터는 다음의 목적을 위하여 민감정보를 수집·이용합니다. 수집한 민감정보는 아래 목적 이외의 용도로 이용하지 않습니다.</p>
 <div class="table-shell">
-    <table>
+    <table style="min-width:304px">
       <colgroup>
         <col style="width:50.0000%" />
         <col style="width:50.0000%" />
@@ -118,7 +120,7 @@
 <h2>제2조 (수집·이용하는 민감정보 항목)</h2>
 <p>센터는 다음 정보를 민감정보 또는 민감정보에 준하는 정보로 수집·이용합니다.</p>
 <div class="table-shell">
-    <table>
+    <table style="min-width:456px">
       <colgroup>
         <col style="width:33.3333%" />
         <col style="width:33.3333%" />
@@ -163,7 +165,7 @@
 <h2>제3조 (민감정보의 보유 및 이용기간)</h2>
 <p>센터는 민감정보를 다음 기간 동안 보유·이용하며, 보유기간 경과 또는 처리 목적 달성 시 지체 없이 파기합니다.</p>
 <div class="table-shell">
-    <table>
+    <table style="min-width:456px">
       <colgroup>
         <col style="width:33.3333%" />
         <col style="width:33.3333%" />
@@ -226,7 +228,7 @@
 <h2>제7조 (민감정보 처리업무의 위탁 및 국외 이전)</h2>
 <p>하남이네 링펫은 서비스 제공을 위해 일부 민감정보 처리업무를 외부 서비스 또는 수탁자에게 위탁할 수 있으며, Google Firebase 및 OpenAI 등 해외 사업자의 서비스를 이용하는 과정에서 일부 정보가 국외로 이전될 수 있습니다.</p>
 <div class="table-shell">
-    <table>
+    <table style="min-width:456px">
       <colgroup>
         <col style="width:33.3333%" />
         <col style="width:33.3333%" />
@@ -283,7 +285,7 @@
 <h2>제10조 (동의 확인)</h2>
 <p>본인은 하남이네 링펫이 위와 같이 민감정보를 수집·이용하는 것에 대해 안내받았으며, 해당 내용을 확인하였습니다.</p>
 <div class="table-shell">
-    <table>
+    <table style="min-width:304px">
       <colgroup>
         <col style="width:50.0000%" />
         <col style="width:50.0000%" />

@@ -22,6 +22,8 @@ function renderTable(block) {
     1,
   )
   const colW = `${(100 / colCount).toFixed(4)}%`
+  const minColPx = 152
+  const tableMin = colCount * minColPx
   const colgroup = `      <colgroup>\n${Array.from({ length: colCount }, () => `        <col style="width:${colW}" />`).join('\n')}\n      </colgroup>`
   const head = `      <thead>\n        <tr>\n${(block.headers ?? []).map((cell) => `          <th>${escapeHtml(cell)}</th>`).join('\n')}\n        </tr>\n      </thead>`
   const body = `      <tbody>\n${(block.rows ?? [])
@@ -30,7 +32,7 @@ function renderTable(block) {
         `        <tr>\n${row.map((cell) => `          <td>${escapeHtml(cell)}</td>`).join('\n')}\n        </tr>`,
     )
     .join('\n')}\n      </tbody>`
-  return `<div class="table-shell">\n    <table>\n${colgroup}\n${head}\n${body}\n    </table>\n  </div>`
+  return `<div class="table-shell">\n    <table style="min-width:${tableMin}px">\n${colgroup}\n${head}\n${body}\n    </table>\n  </div>`
 }
 
 function renderBlocks(blocks) {
@@ -97,11 +99,14 @@ function page(doc) {
       width: 100%;
       max-width: 100%;
       border-radius: 16px;
-      overflow: hidden;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
       border: 1.5px solid var(--line);
       background: var(--surface);
     }
-    table { width: 100%; max-width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
     th, td {
       border: 0;
       border-bottom: 1px solid var(--sand);
@@ -110,9 +115,8 @@ function page(doc) {
       text-align: center;
       vertical-align: middle;
       white-space: normal;
-      max-width: 0;
-      overflow-wrap: anywhere;
-      word-break: break-word;
+      overflow-wrap: break-word;
+      word-break: keep-all;
     }
     th:last-child, td:last-child { border-right: 0; }
     th { background: #7A5B45; color: #fff; font-weight: 800; }

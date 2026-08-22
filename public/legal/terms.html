@@ -35,11 +35,14 @@
       width: 100%;
       max-width: 100%;
       border-radius: 16px;
-      overflow: hidden;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
       border: 1.5px solid var(--line);
       background: var(--surface);
     }
-    table { width: 100%; max-width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
     th, td {
       border: 0;
       border-bottom: 1px solid var(--sand);
@@ -48,9 +51,8 @@
       text-align: center;
       vertical-align: middle;
       white-space: normal;
-      max-width: 0;
-      overflow-wrap: anywhere;
-      word-break: break-word;
+      overflow-wrap: break-word;
+      word-break: keep-all;
     }
     th:last-child, td:last-child { border-right: 0; }
     th { background: #7A5B45; color: #fff; font-weight: 800; }

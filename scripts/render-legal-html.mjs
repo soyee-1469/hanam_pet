@@ -54,12 +54,11 @@ function wrapCellHtml(text) {
 }
 
 function colPercents(headers, colCount) {
-  const first = headers[0] ?? ''
-  if (colCount === 3 && (first === '구분' || first === '항목')) {
+  if (colCount === 2) return ['38%', '62%']
+  if (colCount === 3) {
     if ((headers[1] ?? '').includes('항목')) return ['22%', '46%', '32%']
     return ['26%', '37%', '37%']
   }
-  if (colCount === 2 && first === '목적') return ['38%', '62%']
   return Array.from({ length: colCount }, () => `${(100 / colCount).toFixed(4)}%`)
 }
 

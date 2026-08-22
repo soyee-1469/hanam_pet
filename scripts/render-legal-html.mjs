@@ -22,12 +22,15 @@ function renderTable(block) {
     1,
   )
   const colW = `${(100 / colCount).toFixed(4)}%`
-  const colgroup = `<colgroup>${Array.from({ length: colCount }, () => `<col style="width:${colW}" />`).join('')}</colgroup>`
-  const head = `<tr>${(block.headers ?? []).map((cell) => `<th>${escapeHtml(cell)}</th>`).join('')}</tr>`
-  const body = (block.rows ?? [])
-    .map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`)
-    .join('\n')
-  return `<div class="table-shell"><table>${colgroup}<thead>${head}</thead><tbody>${body}</tbody></table></div>`
+  const colgroup = `      <colgroup>\n${Array.from({ length: colCount }, () => `        <col style="width:${colW}" />`).join('\n')}\n      </colgroup>`
+  const head = `      <thead>\n        <tr>\n${(block.headers ?? []).map((cell) => `          <th>${escapeHtml(cell)}</th>`).join('\n')}\n        </tr>\n      </thead>`
+  const body = `      <tbody>\n${(block.rows ?? [])
+    .map(
+      (row) =>
+        `        <tr>\n${row.map((cell) => `          <td>${escapeHtml(cell)}</td>`).join('\n')}\n        </tr>`,
+    )
+    .join('\n')}\n      </tbody>`
+  return `<div class="table-shell">\n    <table>\n${colgroup}\n${head}\n${body}\n    </table>\n  </div>`
 }
 
 function renderBlocks(blocks) {
@@ -74,6 +77,7 @@ function page(doc) {
       --sand: #E9DCCF;
     }
     * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; }
     body {
       margin: 0;
       background: var(--bg);
@@ -83,19 +87,21 @@ function page(doc) {
       font-size: 15px;
       line-height: 1.65;
     }
-    .wrap { max-width: 860px; margin: 0 auto; padding: 28px 16px 64px; }
+    .wrap { max-width: 860px; width: 100%; margin: 0 auto; padding: 28px 16px 64px; }
     h1 { font-size: 24px; margin: 0 0 16px; }
     h2 { font-size: 16px; margin: 22px 0 10px; }
     p { margin: 0 0 9px; color: var(--secondary); }
     p.bullet { margin: 0 0 6px 2px; }
     .table-shell {
       margin: 10px 0 16px;
+      width: 100%;
+      max-width: 100%;
       border-radius: 16px;
       overflow: hidden;
       border: 1.5px solid var(--line);
       background: var(--surface);
     }
-    table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+    table { width: 100%; max-width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
     th, td {
       border: 0;
       border-bottom: 1px solid var(--sand);
@@ -104,7 +110,7 @@ function page(doc) {
       text-align: center;
       vertical-align: middle;
       white-space: normal;
-      overflow: visible;
+      max-width: 0;
       overflow-wrap: anywhere;
       word-break: break-word;
     }

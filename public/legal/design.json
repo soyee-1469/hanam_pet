@@ -1,5 +1,5 @@
 {
-  "note": "문서 JSON(terms/privacy 등)에는 문구만 있습니다. 색·표 규칙은 이 파일입니다. 앱은 WebView 없이 네이티브로 그리면 됩니다.",
+  "note": "문서 JSON(terms/privacy 등)에는 문구만 있습니다. 색·표 규칙은 이 파일입니다. 앱은 WebView 없이 네이티브로 그리면 됩니다. 표에 가로 스크롤을 넣지 마세요. 긴 글은 칸 안에서 줄바꿈하고, 문서 전체만 세로로 스크롤합니다.",
   "webView": false,
   "colors": {
     "cocoa": "#7A5B45",
@@ -28,6 +28,7 @@
     "equalColumnWidth": true,
     "wrapLongText": true,
     "noClip": true,
+    "noHorizontalScroll": true,
     "headerCocoa": true,
     "firstColumnCream": true,
     "zebraRows": true,

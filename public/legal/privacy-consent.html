@@ -15,6 +15,7 @@
       --sand: #E9DCCF;
     }
     * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; }
     body {
       margin: 0;
       background: var(--bg);
@@ -24,19 +25,21 @@
       font-size: 15px;
       line-height: 1.65;
     }
-    .wrap { max-width: 860px; margin: 0 auto; padding: 28px 16px 64px; }
+    .wrap { max-width: 860px; width: 100%; margin: 0 auto; padding: 28px 16px 64px; }
     h1 { font-size: 24px; margin: 0 0 16px; }
     h2 { font-size: 16px; margin: 22px 0 10px; }
     p { margin: 0 0 9px; color: var(--secondary); }
     p.bullet { margin: 0 0 6px 2px; }
     .table-shell {
       margin: 10px 0 16px;
+      width: 100%;
+      max-width: 100%;
       border-radius: 16px;
       overflow: hidden;
       border: 1.5px solid var(--line);
       background: var(--surface);
     }
-    table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+    table { width: 100%; max-width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
     th, td {
       border: 0;
       border-bottom: 1px solid var(--sand);
@@ -45,7 +48,7 @@
       text-align: center;
       vertical-align: middle;
       white-space: normal;
-      overflow: visible;
+      max-width: 0;
       overflow-wrap: anywhere;
       word-break: break-word;
     }
@@ -68,30 +71,152 @@
 <p>마음일기, 자가보고식 평가, AI 반려동물 대화 내용 등 정신건강 상태와 관련된 정보는 별도의 「민감정보 수집·이용 동의서」에서 안내하고 동의를 받습니다.</p>
 <h2>제1조 (개인정보의 수집·이용 목적)</h2>
 <p>센터는 다음의 목적을 위하여 개인정보를 수집·이용합니다. 수집한 개인정보는 아래 목적 이외의 용도로 이용하지 않습니다.</p>
-<div class="table-shell"><table><colgroup><col style="width:50.0000%" /><col style="width:50.0000%" /></colgroup><thead><tr><th>목적</th><th>내용</th></tr></thead><tbody><tr><td>서비스 이용 시작 및 이용자 식별</td><td>익명 인증 방식의 이용자 식별, 서비스 이용 상태 관리</td></tr>
-<tr><td>기록 가져오기 지원</td><td>8자리 기록 가져오기 번호를 통한 재설치 및 기기 변경 시 기존 계정 복구 지원</td></tr>
-<tr><td>초기 설정 및 서비스 개인화</td><td>닉네임, 펫 정보 등을 기반으로 나의 펫 화면과 기본 이용 환경 제공</td></tr>
-<tr><td>서비스 기능 제공</td><td>출석, 에너지, 사료, 장난감, 앱 내부 알림센터 등 기본 서비스 운영</td></tr>
-<tr><td>서비스 운영·품질 개선</td><td>오류 분석, 접속 통계, 서비스 안정성 확보, 장애 대응</td></tr>
-<tr><td>동의 이력 및 고지 관리</td><td>약관 및 개인정보 관련 동의 여부, 동의 버전, 동의 일시 관리</td></tr></tbody></table></div>
+<div class="table-shell">
+    <table>
+      <colgroup>
+        <col style="width:50.0000%" />
+        <col style="width:50.0000%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>목적</th>
+          <th>내용</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>서비스 이용 시작 및 이용자 식별</td>
+          <td>익명 인증 방식의 이용자 식별, 서비스 이용 상태 관리</td>
+        </tr>
+        <tr>
+          <td>기록 가져오기 지원</td>
+          <td>8자리 기록 가져오기 번호를 통한 재설치 및 기기 변경 시 기존 계정 복구 지원</td>
+        </tr>
+        <tr>
+          <td>초기 설정 및 서비스 개인화</td>
+          <td>닉네임, 펫 정보 등을 기반으로 나의 펫 화면과 기본 이용 환경 제공</td>
+        </tr>
+        <tr>
+          <td>서비스 기능 제공</td>
+          <td>출석, 에너지, 사료, 장난감, 앱 내부 알림센터 등 기본 서비스 운영</td>
+        </tr>
+        <tr>
+          <td>서비스 운영·품질 개선</td>
+          <td>오류 분석, 접속 통계, 서비스 안정성 확보, 장애 대응</td>
+        </tr>
+        <tr>
+          <td>동의 이력 및 고지 관리</td>
+          <td>약관 및 개인정보 관련 동의 여부, 동의 버전, 동의 일시 관리</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 <h2>제2조 (수집·이용하는 개인정보 항목)</h2>
 <p>센터는 서비스 제공에 필요한 범위에서 다음의 개인정보를 수집·이용합니다.</p>
-<div class="table-shell"><table><colgroup><col style="width:33.3333%" /><col style="width:33.3333%" /><col style="width:33.3333%" /></colgroup><thead><tr><th>구분</th><th>수집·이용 항목</th><th>수집 시점</th></tr></thead><tbody><tr><td>필수</td><td>익명 식별자(UID), 내부 이용자 식별값, 계정 상태값</td><td>서비스 최초 이용 및 이용 과정</td></tr>
-<tr><td>필수</td><td>8자리 기록 가져오기 번호, 기록 가져오기 번호 발급일시, 번호 상태값</td><td>기록 가져오기 번호 발급 및 이용 시</td></tr>
-<tr><td>필수</td><td>닉네임, 펫 종류, 펫 이름</td><td>초기 설정 및 서비스 이용 과정</td></tr>
-<tr><td>자동 생성</td><td>기기정보(OS·모델·앱버전), 서비스 이용기록, 접속로그, 접속IP, 오류 로그</td><td>서비스 이용 과정</td></tr>
-<tr><td>자동 생성</td><td>에너지 보유량, 에너지 적립·차감 이력, 사료·장난감 보유량, 출석 기록</td><td>서비스 이용 과정</td></tr>
-<tr><td>선택 또는 자동 생성</td><td>앱 내부 알림센터 읽음 여부, 공지 확인 여부</td><td>알림센터 이용 시</td></tr>
-<tr><td>필수</td><td>약관 및 개인정보 수집·이용 동의 여부, 동의 버전, 동의 일시</td><td>동의 화면 확인 시</td></tr></tbody></table></div>
+<div class="table-shell">
+    <table>
+      <colgroup>
+        <col style="width:33.3333%" />
+        <col style="width:33.3333%" />
+        <col style="width:33.3333%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>수집·이용 항목</th>
+          <th>수집 시점</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>필수</td>
+          <td>익명 식별자(UID), 내부 이용자 식별값, 계정 상태값</td>
+          <td>서비스 최초 이용 및 이용 과정</td>
+        </tr>
+        <tr>
+          <td>필수</td>
+          <td>8자리 기록 가져오기 번호, 기록 가져오기 번호 발급일시, 번호 상태값</td>
+          <td>기록 가져오기 번호 발급 및 이용 시</td>
+        </tr>
+        <tr>
+          <td>필수</td>
+          <td>닉네임, 펫 종류, 펫 이름</td>
+          <td>초기 설정 및 서비스 이용 과정</td>
+        </tr>
+        <tr>
+          <td>자동 생성</td>
+          <td>기기정보(OS·모델·앱버전), 서비스 이용기록, 접속로그, 접속IP, 오류 로그</td>
+          <td>서비스 이용 과정</td>
+        </tr>
+        <tr>
+          <td>자동 생성</td>
+          <td>에너지 보유량, 에너지 적립·차감 이력, 사료·장난감 보유량, 출석 기록</td>
+          <td>서비스 이용 과정</td>
+        </tr>
+        <tr>
+          <td>선택 또는 자동 생성</td>
+          <td>앱 내부 알림센터 읽음 여부, 공지 확인 여부</td>
+          <td>알림센터 이용 시</td>
+        </tr>
+        <tr>
+          <td>필수</td>
+          <td>약관 및 개인정보 수집·이용 동의 여부, 동의 버전, 동의 일시</td>
+          <td>동의 화면 확인 시</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 <p>서비스는 회원가입 시 휴대전화번호·성명 등 실명 확인이 가능한 정보를 수집하지 않으며, 8자리 기록 가져오기 번호는 계정 복구 목적의 익명 식별 수단으로만 사용됩니다.</p>
 <h2>제3조 (개인정보의 보유 및 이용기간)</h2>
 <p>센터는 법령에 따른 개인정보 보유·이용기간 또는 이용자로부터 동의받은 보유·이용기간 내에서 개인정보를 보유·이용합니다.</p>
-<div class="table-shell"><table><colgroup><col style="width:33.3333%" /><col style="width:33.3333%" /><col style="width:33.3333%" /></colgroup><thead><tr><th>항목</th><th>보유 및 이용기간</th><th>비고</th></tr></thead><tbody><tr><td>회원 정보(익명 식별자·기록 가져오기 번호·닉네임)</td><td>회원 탈퇴 시까지</td><td>탈퇴 즉시 파기. 단, 관계 법령상 보존 의무가 있는 경우 예외</td></tr>
-<tr><td>펫 정보 및 서비스 운영 정보</td><td>회원 탈퇴 시까지</td><td>펫 종류, 펫 이름, 에너지·아이템 정보 등</td></tr>
-<tr><td>앱 내부 알림센터 이용 정보</td><td>회원 탈퇴 시까지</td><td>공지 확인 및 읽음 여부 관리 목적</td></tr>
-<tr><td>서비스 이용기록(접속IP 등)</td><td>3개월</td><td>통신비밀보호법 등 관계 법령에 따른 보관</td></tr>
-<tr><td>부정이용 방지 기록</td><td>1년</td><td>서비스 부정이용 방지 목적</td></tr>
-<tr><td>동의 이력</td><td>회원 탈퇴 시까지 또는 관계 법령상 필요한 기간</td><td>동의 사실 확인 및 분쟁 대응 목적</td></tr></tbody></table></div>
+<div class="table-shell">
+    <table>
+      <colgroup>
+        <col style="width:33.3333%" />
+        <col style="width:33.3333%" />
+        <col style="width:33.3333%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>항목</th>
+          <th>보유 및 이용기간</th>
+          <th>비고</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>회원 정보(익명 식별자·기록 가져오기 번호·닉네임)</td>
+          <td>회원 탈퇴 시까지</td>
+          <td>탈퇴 즉시 파기. 단, 관계 법령상 보존 의무가 있는 경우 예외</td>
+        </tr>
+        <tr>
+          <td>펫 정보 및 서비스 운영 정보</td>
+          <td>회원 탈퇴 시까지</td>
+          <td>펫 종류, 펫 이름, 에너지·아이템 정보 등</td>
+        </tr>
+        <tr>
+          <td>앱 내부 알림센터 이용 정보</td>
+          <td>회원 탈퇴 시까지</td>
+          <td>공지 확인 및 읽음 여부 관리 목적</td>
+        </tr>
+        <tr>
+          <td>서비스 이용기록(접속IP 등)</td>
+          <td>3개월</td>
+          <td>통신비밀보호법 등 관계 법령에 따른 보관</td>
+        </tr>
+        <tr>
+          <td>부정이용 방지 기록</td>
+          <td>1년</td>
+          <td>서비스 부정이용 방지 목적</td>
+        </tr>
+        <tr>
+          <td>동의 이력</td>
+          <td>회원 탈퇴 시까지 또는 관계 법령상 필요한 기간</td>
+          <td>동의 사실 확인 및 분쟁 대응 목적</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 <h2>제4조 (개인정보 수집·이용 동의 거부권)</h2>
 <p>이용자는 개인정보 수집·이용에 동의하지 않을 권리가 있습니다.</p>
 <p>다만 필수 개인정보 수집·이용에 동의하지 않는 경우, 서비스 이용자 식별, 기록 가져오기, 기본 서비스 제공이 어려워 하남이네 링펫 서비스 이용이 제한될 수 있습니다.</p>
@@ -104,9 +229,34 @@
 <p>본 동의서에서 정하지 않은 사항은 관계 법령 및 하남이네 링펫 개인정보처리방침을 따릅니다.</p>
 <h2>제7조 (동의 확인)</h2>
 <p>본인은 하남이네 링펫이 위와 같이 개인정보를 수집·이용하는 것에 대해 안내 받았으며, 해당 내용을 확인하였습니다.</p>
-<div class="table-shell"><table><colgroup><col style="width:50.0000%" /><col style="width:50.0000%" /></colgroup><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td>동의 항목</td><td>개인정보 수집·이용 동의</td></tr>
-<tr><td>수집·이용 주체</td><td>하남시정신건강복지센터</td></tr>
-<tr><td>서비스명</td><td>하남이네 링펫</td></tr></tbody></table></div>
+<div class="table-shell">
+    <table>
+      <colgroup>
+        <col style="width:50.0000%" />
+        <col style="width:50.0000%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>내용</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>동의 항목</td>
+          <td>개인정보 수집·이용 동의</td>
+        </tr>
+        <tr>
+          <td>수집·이용 주체</td>
+          <td>하남시정신건강복지센터</td>
+        </tr>
+        <tr>
+          <td>서비스명</td>
+          <td>하남이네 링펫</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
     <footer class="meta">
       <p>공고일자: 2026년 8월 26일</p>
       <p>시행일자: 2026년 8월 26일</p>

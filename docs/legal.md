@@ -11,6 +11,6 @@
 
 - HTML: 디자인 입힌 미리보기
 - JSON: 문구만. 앱은 WebView 없이 네이티브로 그림
-- `design.json`: JSON을 그릴 때 쓰는 색·표 규칙
+- `design.json`: JSON을 그릴 때 쓰는 색·표 규칙. 표는 가로 스크롤 없이 칸 안에서 줄바꿈. 문서가 길어서 위아래 스크롤만 생김
 
 폴더: https://github.com/soyee-1469/hanam_pet/tree/cursor/legal-html-json-17a0/public/legal

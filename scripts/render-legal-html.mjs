@@ -50,7 +50,7 @@ function wrapCellHtml(text) {
   const first = value.slice(0, best.at).trimEnd()
   const second = value.slice(best.at + best.skip).trimStart()
   if (!first || !second) return escapeHtml(value)
-  return `${escapeHtml(first)}<br />${escapeHtml(second)}`
+  return `${escapeHtml(first)}<span class="m-br"></span> ${escapeHtml(second)}`
 }
 
 function renderTable(block) {
@@ -60,9 +60,7 @@ function renderTable(block) {
     1,
   )
   const colW = `${(100 / colCount).toFixed(4)}%`
-  // 2칸은 화면에 맞추고, 3칸 이상(처리 항목 등)은 칸을 넓혀 표만 가로로 민다.
-  const minColPx = colCount <= 2 ? 0 : 460
-  const tableMin = minColPx ? ` style="min-width:${colCount * minColPx}px"` : ''
+  const wideClass = colCount >= 3 ? ' class="cols-wide"' : ''
   const colgroup = `      <colgroup>\n${Array.from({ length: colCount }, () => `        <col style="width:${colW}" />`).join('\n')}\n      </colgroup>`
   const head = `      <thead>\n        <tr>\n${(block.headers ?? []).map((cell) => `          <th>${wrapCellHtml(cell)}</th>`).join('\n')}\n        </tr>\n      </thead>`
   const body = `      <tbody>\n${(block.rows ?? [])
@@ -71,7 +69,7 @@ function renderTable(block) {
         `        <tr>\n${row.map((cell) => `          <td>${wrapCellHtml(cell)}</td>`).join('\n')}\n        </tr>`,
     )
     .join('\n')}\n      </tbody>`
-  return `<div class="table-shell">\n    <table${tableMin}>\n${colgroup}\n${head}\n${body}\n    </table>\n  </div>`
+  return `<div class="table-shell">\n    <table${wideClass}>\n${colgroup}\n${head}\n${body}\n    </table>\n  </div>`
 }
 
 function renderBlocks(blocks) {
@@ -128,11 +126,12 @@ function page(doc) {
       font-size: 15px;
       line-height: 1.65;
     }
-    .wrap { max-width: 860px; width: 100%; margin: 0 auto; padding: 28px 16px 64px; }
+    .wrap { max-width: 1280px; width: 100%; margin: 0 auto; padding: 28px 24px 64px; }
     h1 { font-size: 24px; margin: 0 0 16px; }
     h2 { font-size: 16px; margin: 22px 0 10px; }
     p { margin: 0 0 9px; color: var(--secondary); }
     p.bullet { margin: 0 0 6px 2px; }
+    .m-br { display: none; }
     .table-shell {
       margin: 10px 0 16px;
       width: 100%;
@@ -145,17 +144,15 @@ function page(doc) {
       border: 1.5px solid var(--line);
       background: var(--surface);
     }
-    table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+    table { width: max-content; min-width: 100%; border-collapse: collapse; table-layout: auto; font-size: 13px; }
     th, td {
       border: 0;
       border-bottom: 1px solid var(--sand);
       border-right: 1px solid var(--sand);
-      padding: 11px 10px;
+      padding: 11px 14px;
       text-align: center;
       vertical-align: middle;
-      white-space: normal;
-      overflow-wrap: break-word;
-      word-break: keep-all;
+      white-space: nowrap;
     }
     th:last-child, td:last-child { border-right: 0; }
     th { background: #7A5B45; color: #fff; font-weight: 800; }
@@ -166,6 +163,20 @@ function page(doc) {
     tbody tr:last-child td { border-bottom: 0; }
     footer.meta { margin-top: 24px; color: var(--secondary); font-size: 13px; }
     footer.meta p { margin: 0 0 4px; }
+    @media (max-width: 1023px) {
+      .wrap { max-width: 960px; padding: 28px 20px 64px; }
+      table { width: 100%; table-layout: fixed; }
+      th, td {
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: keep-all;
+      }
+    }
+    @media (max-width: 767px) {
+      .wrap { padding: 24px 16px 64px; }
+      .m-br { display: block; }
+      table.cols-wide { min-width: 1380px; table-layout: fixed; }
+    }
   </style>
 </head>
 <body>

@@ -1,5 +1,5 @@
 {
-  "note": "문서 JSON(terms/privacy 등)에는 문구만 있습니다. 색·표 규칙은 이 파일입니다. 앱은 WebView 없이 네이티브로 그리면 됩니다. 항목처럼 쉼표·가운데점으로 나열된 칸은 글자 중간이 아니라 그 구분에서 두 줄로 접습니다. 2칸 표는 화면에 맞추고, 3칸 이상은 표만 가로로 밉니다.",
+  "note": "문서 JSON(terms/privacy 등)에는 문구만 있습니다. 색·표 규칙은 이 파일입니다. 앱은 WebView 없이 네이티브로 그리면 됩니다. PC는 표를 넓게 써서 한 줄로 두고, 모바일만 목적·항목을 및·쉼표에서 두 줄로 접습니다. 태블릿은 칸 너비에 맞게 자연 줄바꿈합니다. 3칸 이상은 표만 가로로 밉니다.",
   "webView": false,
   "colors": {
     "cocoa": "#7A5B45",
@@ -26,19 +26,28 @@
     "align": "center",
     "verticalAlign": "middle",
     "equalColumnWidth": true,
-    "minColumnWidth": 460
     "horizontalScroll": true,
     "scrollTarget": "tableOnly",
-    "wrapLongText": true,
     "wrapAt": [", ", "·", " 및 ", " / "],
-    "itemTargetLines": 2,
     "keepParenthesesTogether": true,
     "noClip": true,
     "noPageHorizontalScroll": true,
     "headerCocoa": true,
     "firstColumnCream": true,
     "zebraRows": true,
-    "radius": 16
+    "radius": 16,
+    "responsive": {
+      "mobileMax": 767,
+      "tabletMax": 1023,
+      "desktopMin": 1024,
+      "itemLines": {
+        "mobile": 2,
+        "tablet": "natural",
+        "desktop": 1
+      },
+      "desktopNowrap": true,
+      "mobileMinColumnWidth": 460
+    }
   },
   "contentFiles": [
     "terms.json",

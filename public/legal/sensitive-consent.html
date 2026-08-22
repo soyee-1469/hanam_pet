@@ -25,11 +25,12 @@
       font-size: 15px;
       line-height: 1.65;
     }
-    .wrap { max-width: 860px; width: 100%; margin: 0 auto; padding: 28px 16px 64px; }
+    .wrap { max-width: 1280px; width: 100%; margin: 0 auto; padding: 28px 24px 64px; }
     h1 { font-size: 24px; margin: 0 0 16px; }
     h2 { font-size: 16px; margin: 22px 0 10px; }
     p { margin: 0 0 9px; color: var(--secondary); }
     p.bullet { margin: 0 0 6px 2px; }
+    .m-br { display: none; }
     .table-shell {
       margin: 10px 0 16px;
       width: 100%;
@@ -42,17 +43,15 @@
       border: 1.5px solid var(--line);
       background: var(--surface);
     }
-    table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+    table { width: max-content; min-width: 100%; border-collapse: collapse; table-layout: auto; font-size: 13px; }
     th, td {
       border: 0;
       border-bottom: 1px solid var(--sand);
       border-right: 1px solid var(--sand);
-      padding: 11px 10px;
+      padding: 11px 14px;
       text-align: center;
       vertical-align: middle;
-      white-space: normal;
-      overflow-wrap: break-word;
-      word-break: keep-all;
+      white-space: nowrap;
     }
     th:last-child, td:last-child { border-right: 0; }
     th { background: #7A5B45; color: #fff; font-weight: 800; }
@@ -63,6 +62,20 @@
     tbody tr:last-child td { border-bottom: 0; }
     footer.meta { margin-top: 24px; color: var(--secondary); font-size: 13px; }
     footer.meta p { margin: 0 0 4px; }
+    @media (max-width: 1023px) {
+      .wrap { max-width: 960px; padding: 28px 20px 64px; }
+      table { width: 100%; table-layout: fixed; }
+      th, td {
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: keep-all;
+      }
+    }
+    @media (max-width: 767px) {
+      .wrap { padding: 24px 16px 64px; }
+      .m-br { display: block; }
+      table.cols-wide { min-width: 1380px; table-layout: fixed; }
+    }
   </style>
 </head>
 <body>
@@ -96,22 +109,22 @@
         </tr>
         <tr>
           <td>AI 반려동물 대화 제공</td>
-          <td>이용자가 AI 반려동물과 대화하며 감정,<br />고민, 일상 등을 표현할 수 있도록 제공</td>
+          <td>이용자가 AI 반려동물과 대화하며 감정,<span class="m-br"></span> 고민, 일상 등을 표현할 수 있도록 제공</td>
         </tr>
         <tr>
-          <td>기록 조회 및<br />관리</td>
-          <td>마음일기, 자가보고식 평가 결과,<br />AI 대화기록을 다시 확인하거나 삭제할 수 있도록 제공</td>
+          <td>기록 조회 및<span class="m-br"></span> 관리</td>
+          <td>마음일기, 자가보고식 평가 결과,<span class="m-br"></span> AI 대화기록을 다시 확인하거나 삭제할 수 있도록 제공</td>
         </tr>
         <tr>
           <td>상담기관 연락처 안내</td>
-          <td>서비스 화면에서 정신건강 상담기관 및<br />위기상담 연락처 안내</td>
+          <td>서비스 화면에서 정신건강 상담기관 및<span class="m-br"></span> 위기상담 연락처 안내</td>
         </tr>
         <tr>
-          <td>서비스 안정화 및<br />오류 대응</td>
-          <td>AI 응답 실패, 오류,<br />접속 장애 등 서비스 품질 문제 확인 및 개선</td>
+          <td>서비스 안정화 및<span class="m-br"></span> 오류 대응</td>
+          <td>AI 응답 실패, 오류,<span class="m-br"></span> 접속 장애 등 서비스 품질 문제 확인 및 개선</td>
         </tr>
         <tr>
-          <td>서비스 운영 및<br />품질 개선</td>
+          <td>서비스 운영 및<span class="m-br"></span> 품질 개선</td>
           <td>비식별 또는 통계 형태의 이용 현황 분석 및 기능 개선</td>
         </tr>
       </tbody>
@@ -120,7 +133,7 @@
 <h2>제2조 (수집·이용하는 민감정보 항목)</h2>
 <p>센터는 다음 정보를 민감정보 또는 민감정보에 준하는 정보로 수집·이용합니다.</p>
 <div class="table-shell">
-    <table style="min-width:1380px">
+    <table class="cols-wide">
       <colgroup>
         <col style="width:33.3333%" />
         <col style="width:33.3333%" />
@@ -136,22 +149,22 @@
       <tbody>
         <tr>
           <td>마음일기 정보</td>
-          <td>감정 태그, 감정 선택값, 마음일기 작성 텍스트,<br />작성일시, 수정·삭제 이력</td>
-          <td>마음일기 작성 및<br />이용 시</td>
+          <td>감정 태그, 감정 선택값, 마음일기 작성 텍스트,<span class="m-br"></span> 작성일시, 수정·삭제 이력</td>
+          <td>마음일기 작성 및<span class="m-br"></span> 이용 시</td>
         </tr>
         <tr>
           <td>자가보고식 평가 정보</td>
-          <td>평가 도구명, 문항 응답값, 결과 점수,<br />결과 구간, 결과 문구, 평가 완료일시</td>
+          <td>평가 도구명, 문항 응답값, 결과 점수,<span class="m-br"></span> 결과 구간, 결과 문구, 평가 완료일시</td>
           <td>자가보고식 평가 이용 시</td>
         </tr>
         <tr>
           <td>AI 반려동물 대화 정보</td>
-          <td>이용자가 입력한 대화 내용, AI 반려동물의 응답 내용,<br />대화 일시, 대화 맥락, 응답 성공·실패 상태</td>
+          <td>이용자가 입력한 대화 내용, AI 반려동물의 응답 내용,<span class="m-br"></span> 대화 일시, 대화 맥락, 응답 성공·실패 상태</td>
           <td>AI 반려동물 대화 이용 시</td>
         </tr>
         <tr>
           <td>정서 상태 관련 정보</td>
-          <td>이용자가 직접 입력하거나 선택한 기분, 감정, 스트레스,<br />불안, 외로움, 고민 등 마음 상태 관련 표현</td>
+          <td>이용자가 직접 입력하거나 선택한 기분, 감정, 스트레스,<span class="m-br"></span> 불안, 외로움, 고민 등 마음 상태 관련 표현</td>
           <td>관련 기능 이용 시</td>
         </tr>
         <tr>
@@ -165,7 +178,7 @@
 <h2>제3조 (민감정보의 보유 및 이용기간)</h2>
 <p>센터는 민감정보를 다음 기간 동안 보유·이용하며, 보유기간 경과 또는 처리 목적 달성 시 지체 없이 파기합니다.</p>
 <div class="table-shell">
-    <table style="min-width:1380px">
+    <table class="cols-wide">
       <colgroup>
         <col style="width:33.3333%" />
         <col style="width:33.3333%" />
@@ -195,8 +208,8 @@
           <td>삭제 시 복구되지 않음</td>
         </tr>
         <tr>
-          <td>서비스 이용기록 및<br />접속로그</td>
-          <td>관련 법령 및<br />개인정보처리방침에서 정한 기간까지</td>
+          <td>서비스 이용기록 및<span class="m-br"></span> 접속로그</td>
+          <td>관련 법령 및<span class="m-br"></span> 개인정보처리방침에서 정한 기간까지</td>
           <td>접속IP 등 일반 이용기록 포함</td>
         </tr>
         <tr>
@@ -228,7 +241,7 @@
 <h2>제7조 (민감정보 처리업무의 위탁 및 국외 이전)</h2>
 <p>하남이네 링펫은 서비스 제공을 위해 일부 민감정보 처리업무를 외부 서비스 또는 수탁자에게 위탁할 수 있으며, Google Firebase 및 OpenAI 등 해외 사업자의 서비스를 이용하는 과정에서 일부 정보가 국외로 이전될 수 있습니다.</p>
 <div class="table-shell">
-    <table style="min-width:1380px">
+    <table class="cols-wide">
       <colgroup>
         <col style="width:33.3333%" />
         <col style="width:33.3333%" />
@@ -244,23 +257,23 @@
       <tbody>
         <tr>
           <td>맨인블록 주식회사</td>
-          <td>HNHP 앱 개발·운영 및<br />서버·데이터베이스 유지보수</td>
-          <td>서비스 운영에 필요한 마음일기,<br />자가보고식 평가 결과, AI 대화기록 등</td>
+          <td>HNHP 앱 개발·운영 및<span class="m-br"></span> 서버·데이터베이스 유지보수</td>
+          <td>서비스 운영에 필요한 마음일기,<span class="m-br"></span> 자가보고식 평가 결과, AI 대화기록 등</td>
         </tr>
         <tr>
           <td>Google LLC(Firebase)</td>
-          <td>인증, 데이터베이스 운영,<br />서버리스 함수 실행, 오류 로그 수집</td>
-          <td>익명 식별자, 닉네임, 마음일기,<br />자가보고식 평가 결과, AI 대화기록 등</td>
+          <td>인증, 데이터베이스 운영,<span class="m-br"></span> 서버리스 함수 실행, 오류 로그 수집</td>
+          <td>익명 식별자, 닉네임, 마음일기,<span class="m-br"></span> 자가보고식 평가 결과, AI 대화기록 등</td>
         </tr>
         <tr>
-          <td>OpenAI 및<br />관련 서비스 제공사</td>
+          <td>OpenAI 및<span class="m-br"></span> 관련 서비스 제공사</td>
           <td>ChatGPT API 기반 AI 반려동물 대화 응답 생성</td>
-          <td>AI 대화 요청 내용,<br />이용자 발화, 필요한 대화 맥락</td>
+          <td>AI 대화 요청 내용,<span class="m-br"></span> 이용자 발화, 필요한 대화 맥락</td>
         </tr>
         <tr>
           <td>비앤아이(주)</td>
           <td>이용약관·개인정보처리방침 등 정책 문서 게시용 웹페이지 유지관리</td>
-          <td>HNHP 앱 내 마음일기, AI 대화,<br />자가보고식 평가 데이터에는 접근하지 않음</td>
+          <td>HNHP 앱 내 마음일기, AI 대화,<span class="m-br"></span> 자가보고식 평가 데이터에는 접근하지 않음</td>
         </tr>
       </tbody>
     </table>
@@ -299,7 +312,7 @@
       <tbody>
         <tr>
           <td>동의 항목</td>
-          <td>민감정보 수집<br />이용 동의</td>
+          <td>민감정보 수집<span class="m-br"></span> 이용 동의</td>
         </tr>
         <tr>
           <td>수집·이용 주체</td>

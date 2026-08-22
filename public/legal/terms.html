@@ -25,11 +25,12 @@
       font-size: 15px;
       line-height: 1.65;
     }
-    .wrap { max-width: 860px; width: 100%; margin: 0 auto; padding: 28px 16px 64px; }
+    .wrap { max-width: 1280px; width: 100%; margin: 0 auto; padding: 28px 24px 64px; }
     h1 { font-size: 24px; margin: 0 0 16px; }
     h2 { font-size: 16px; margin: 22px 0 10px; }
     p { margin: 0 0 9px; color: var(--secondary); }
     p.bullet { margin: 0 0 6px 2px; }
+    .m-br { display: none; }
     .table-shell {
       margin: 10px 0 16px;
       width: 100%;
@@ -42,17 +43,15 @@
       border: 1.5px solid var(--line);
       background: var(--surface);
     }
-    table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+    table { width: max-content; min-width: 100%; border-collapse: collapse; table-layout: auto; font-size: 13px; }
     th, td {
       border: 0;
       border-bottom: 1px solid var(--sand);
       border-right: 1px solid var(--sand);
-      padding: 11px 10px;
+      padding: 11px 14px;
       text-align: center;
       vertical-align: middle;
-      white-space: normal;
-      overflow-wrap: break-word;
-      word-break: keep-all;
+      white-space: nowrap;
     }
     th:last-child, td:last-child { border-right: 0; }
     th { background: #7A5B45; color: #fff; font-weight: 800; }
@@ -63,6 +62,20 @@
     tbody tr:last-child td { border-bottom: 0; }
     footer.meta { margin-top: 24px; color: var(--secondary); font-size: 13px; }
     footer.meta p { margin: 0 0 4px; }
+    @media (max-width: 1023px) {
+      .wrap { max-width: 960px; padding: 28px 20px 64px; }
+      table { width: 100%; table-layout: fixed; }
+      th, td {
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: keep-all;
+      }
+    }
+    @media (max-width: 767px) {
+      .wrap { padding: 24px 16px 64px; }
+      .m-br { display: block; }
+      table.cols-wide { min-width: 1380px; table-layout: fixed; }
+    }
   </style>
 </head>
 <body>

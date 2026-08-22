@@ -11,6 +11,6 @@
 
 - HTML: 디자인 입힌 미리보기
 - JSON: 문구만. 앱은 WebView 없이 네이티브로 그림
-- `design.json`: JSON을 그릴 때 쓰는 색·표 규칙. 항목처럼 나열된 칸은 내용 끊기는 곳에서 두 줄로 접는다. 표가 화면보다 넓으면 표만 가로로 민다.
+- `design.json`: JSON을 그릴 때 쓰는 색·표 규칙. PC는 표를 넓게 한 줄, 태블릿은 칸 너비에 맞게, 모바일만 목적·항목을 두 줄로 접는다.
 
 폴더: https://github.com/soyee-1469/hanam_pet/tree/cursor/legal-html-json-17a0/public/legal

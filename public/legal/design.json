@@ -1,5 +1,5 @@
 {
-  "note": "문서 JSON(terms/privacy 등)에는 문구만 있습니다. 색·표 규칙은 이 파일입니다. 앱은 WebView 없이 네이티브로 그리면 됩니다. 칸이 많아 표가 화면보다 넓으면 표만 가로로 밉니다. 페이지 전체를 가로로 밀지 마세요.",
+  "note": "문서 JSON(terms/privacy 등)에는 문구만 있습니다. 색·표 규칙은 이 파일입니다. 앱은 WebView 없이 네이티브로 그리면 됩니다. 2칸 표는 화면에 맞추고, 처리 항목처럼 3칸 이상은 칸 너비 320px을 지켜 표만 가로로 밉니다. 페이지 전체를 가로로 밀지 마세요.",
   "webView": false,
   "colors": {
     "cocoa": "#7A5B45",
@@ -26,7 +26,7 @@
     "align": "center",
     "verticalAlign": "middle",
     "equalColumnWidth": true,
-    "minColumnWidth": 152,
+    "minColumnWidth": 320,
     "horizontalScroll": true,
     "scrollTarget": "tableOnly",
     "wrapLongText": true,

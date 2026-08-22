@@ -22,8 +22,9 @@ function renderTable(block) {
     1,
   )
   const colW = `${(100 / colCount).toFixed(4)}%`
-  const minColPx = 152
-  const tableMin = colCount * minColPx
+  // 2칸은 화면에 맞추고, 3칸 이상(처리 항목 등)은 칸을 넓혀 표만 가로로 민다.
+  const minColPx = colCount <= 2 ? 0 : 320
+  const tableMin = minColPx ? ` style="min-width:${colCount * minColPx}px"` : ''
   const colgroup = `      <colgroup>\n${Array.from({ length: colCount }, () => `        <col style="width:${colW}" />`).join('\n')}\n      </colgroup>`
   const head = `      <thead>\n        <tr>\n${(block.headers ?? []).map((cell) => `          <th>${escapeHtml(cell)}</th>`).join('\n')}\n        </tr>\n      </thead>`
   const body = `      <tbody>\n${(block.rows ?? [])
@@ -32,7 +33,7 @@ function renderTable(block) {
         `        <tr>\n${row.map((cell) => `          <td>${escapeHtml(cell)}</td>`).join('\n')}\n        </tr>`,
     )
     .join('\n')}\n      </tbody>`
-  return `<div class="table-shell">\n    <table style="min-width:${tableMin}px">\n${colgroup}\n${head}\n${body}\n    </table>\n  </div>`
+  return `<div class="table-shell">\n    <table${tableMin}>\n${colgroup}\n${head}\n${body}\n    </table>\n  </div>`
 }
 
 function renderBlocks(blocks) {

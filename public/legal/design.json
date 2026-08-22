@@ -1,0 +1,46 @@
+{
+  "note": "문서 JSON(terms/privacy 등)에는 문구만 있습니다. 색·표 규칙은 이 파일입니다. 앱은 WebView 없이 네이티브로 그리면 됩니다.",
+  "webView": false,
+  "colors": {
+    "cocoa": "#7A5B45",
+    "textSecondary": "#8E6F5C",
+    "background": "#F8F4EF",
+    "surface": "#FFFFFF",
+    "cream": "#F6EFE5",
+    "line": "#D9C7BA",
+    "sand": "#E9DCCF",
+    "rowEven": "#FBF7F2",
+    "rowEvenFirst": "#F3E8DC",
+    "tableHeaderBg": "#7A5B45",
+    "tableHeaderText": "#FFFFFF"
+  },
+  "type": {
+    "fontFamily": "Pretendard or system",
+    "letterSpacing": -0.2,
+    "titleSize": 24,
+    "articleSize": 16,
+    "bodySize": 15,
+    "tableSize": 13
+  },
+  "table": {
+    "align": "center",
+    "verticalAlign": "middle",
+    "equalColumnWidth": true,
+    "wrapLongText": true,
+    "noClip": true,
+    "headerCocoa": true,
+    "firstColumnCream": true,
+    "zebraRows": true,
+    "radius": 16
+  },
+  "layouts": {
+    "ui": "조항 카드. 좁은 화면은 표 행을 카드로, 넓은 화면은 표.",
+    "doc": "원문 표 구조 유지. 색감은 위 colors/table."
+  },
+  "contentFiles": [
+    "terms.json",
+    "privacy.json",
+    "privacy-consent.json",
+    "sensitive-consent.json"
+  ]
+}

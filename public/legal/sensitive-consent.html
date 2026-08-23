@@ -43,15 +43,13 @@
       border: 1.5px solid var(--line);
       background: var(--surface);
     }
-    .table-shell.is-sliding {
+    .table-shell.clip-right {
       border-top-right-radius: 0;
       border-bottom-right-radius: 0;
     }
-    @media (max-width: 767px) {
-      .table-shell:has(> table.cols-wide) {
-        border-top-right-radius: 0;
-        border-bottom-right-radius: 0;
-      }
+    .table-shell.clip-left {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
     }
     table { width: max-content; min-width: 100%; border-collapse: collapse; table-layout: auto; font-size: 13px; }
     th, td {
@@ -349,17 +347,31 @@
   </div>
   <script>
     (function () {
-      function markSlidingTables() {
+      var EDGE = 1;
+      function updateTableClip(shell) {
+        var max = shell.scrollWidth - shell.clientWidth;
+        var canScroll = max > EDGE;
+        var left = shell.scrollLeft;
+        shell.classList.toggle("clip-left", canScroll && left > EDGE);
+        shell.classList.toggle("clip-right", canScroll && left < max - EDGE);
+      }
+      function updateAll() {
+        document.querySelectorAll(".table-shell").forEach(updateTableClip);
+      }
+      function bind() {
         document.querySelectorAll(".table-shell").forEach(function (shell) {
-          shell.classList.toggle("is-sliding", shell.scrollWidth - shell.clientWidth > 1);
+          if (shell.dataset.clipBound) return;
+          shell.dataset.clipBound = "1";
+          shell.addEventListener("scroll", function () { updateTableClip(shell); }, { passive: true });
         });
+        updateAll();
       }
       if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", markSlidingTables);
+        document.addEventListener("DOMContentLoaded", bind);
       } else {
-        markSlidingTables();
+        bind();
       }
-      window.addEventListener("resize", markSlidingTables);
+      window.addEventListener("resize", updateAll);
     })();
   </script>
 </body>

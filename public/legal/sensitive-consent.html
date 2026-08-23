@@ -362,11 +362,18 @@
       }
       function updateTableClip(shell) {
         var scroller = scrollerOf(shell);
-        var max = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
-        var left = scroller.scrollLeft;
-        var canScroll = max > 2;
-        shell.classList.toggle("clip-left", canScroll && left > EDGE);
-        shell.classList.toggle("clip-right", canScroll && left < max - EDGE);
+        var canScroll = scroller.scrollWidth - scroller.clientWidth > 2;
+        var first = scroller.querySelector("th:first-child");
+        var last = scroller.querySelector("th:last-child");
+        var box = shell.getBoundingClientRect();
+        var atStart = true;
+        var atEnd = true;
+        if (canScroll && first && last) {
+          atStart = first.getBoundingClientRect().left >= box.left - EDGE;
+          atEnd = last.getBoundingClientRect().right <= box.right + EDGE;
+        }
+        shell.classList.toggle("clip-left", canScroll && !atStart);
+        shell.classList.toggle("clip-right", canScroll && !atEnd);
       }
       function updateAll() {
         document.querySelectorAll(".table-shell").forEach(updateTableClip);
@@ -386,11 +393,7 @@
         });
         updateAll();
       }
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", bind);
-      } else {
-        bind();
-      }
+      bind();
       window.addEventListener("resize", updateAll);
     })();
   </script>

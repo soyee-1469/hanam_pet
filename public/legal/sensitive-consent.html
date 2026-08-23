@@ -36,12 +36,15 @@
       width: 100%;
       max-width: 100%;
       border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+    }
+    .table-scroll {
       overflow-x: auto;
       overflow-y: hidden;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-x: contain;
-      border: 1.5px solid var(--line);
-      background: var(--surface);
     }
     .table-shell.clip-right {
       border-top-right-radius: 0;
@@ -347,11 +350,21 @@
   </div>
   <script>
     (function () {
-      var EDGE = 1;
+      var EDGE = 8;
+      function scrollerOf(shell) {
+        var scroller = shell.querySelector(":scope > .table-scroll");
+        if (scroller) return scroller;
+        scroller = document.createElement("div");
+        scroller.className = "table-scroll";
+        while (shell.firstChild) scroller.appendChild(shell.firstChild);
+        shell.appendChild(scroller);
+        return scroller;
+      }
       function updateTableClip(shell) {
-        var max = shell.scrollWidth - shell.clientWidth;
-        var canScroll = max > EDGE;
-        var left = shell.scrollLeft;
+        var scroller = scrollerOf(shell);
+        var max = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+        var left = scroller.scrollLeft;
+        var canScroll = max > 2;
         shell.classList.toggle("clip-left", canScroll && left > EDGE);
         shell.classList.toggle("clip-right", canScroll && left < max - EDGE);
       }
@@ -362,7 +375,14 @@
         document.querySelectorAll(".table-shell").forEach(function (shell) {
           if (shell.dataset.clipBound) return;
           shell.dataset.clipBound = "1";
-          shell.addEventListener("scroll", function () { updateTableClip(shell); }, { passive: true });
+          var scroller = scrollerOf(shell);
+          function onMove() { updateTableClip(shell); }
+          scroller.addEventListener("scroll", onMove, { passive: true });
+          scroller.addEventListener("scrollend", onMove);
+          scroller.addEventListener("touchend", function () {
+            onMove();
+            setTimeout(onMove, 160);
+          }, { passive: true });
         });
         updateAll();
       }

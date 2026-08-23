@@ -37,6 +37,7 @@
     "zebraRows": true,
     "radius": 16,
     "scrollAwareRadius": true,
+    "scrollEndEdgePx": 8,
     "responsive": {
       "mobileMax": 767,
       "tabletMax": 1023,

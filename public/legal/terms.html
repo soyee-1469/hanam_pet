@@ -43,6 +43,16 @@
       border: 1.5px solid var(--line);
       background: var(--surface);
     }
+    .table-shell.is-sliding {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+    @media (max-width: 767px) {
+      .table-shell:has(> table.cols-wide) {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+    }
     table { width: max-content; min-width: 100%; border-collapse: collapse; table-layout: auto; font-size: 13px; }
     th, td {
       border: 0;
@@ -162,5 +172,20 @@
       <p>버전: v1.0</p>
     </footer>
   </div>
+  <script>
+    (function () {
+      function markSlidingTables() {
+        document.querySelectorAll(".table-shell").forEach(function (shell) {
+          shell.classList.toggle("is-sliding", shell.scrollWidth - shell.clientWidth > 1);
+        });
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", markSlidingTables);
+      } else {
+        markSlidingTables();
+      }
+      window.addEventListener("resize", markSlidingTables);
+    })();
+  </script>
 </body>
 </html>

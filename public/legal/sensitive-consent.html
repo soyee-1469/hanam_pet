@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>민감정보 수집·이용 동의서</title>
+  <style>
+    :root {
+      --cocoa: #7A5B45;
+      --secondary: #8E6F5C;
+      --bg: #F8F4EF;
+      --surface: #FFFFFF;
+      --cream: #F6EFE5;
+      --line: #D9C7BA;
+      --sand: #E9DCCF;
+    }
+    * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--cocoa);
+      font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      letter-spacing: -0.2px;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 1280px; width: 100%; margin: 0 auto; padding: 28px 24px 64px; }
+    h1 { font-size: 24px; margin: 0 0 16px; }
+    h2 { font-size: 16px; margin: 22px 0 10px; }
+    p { margin: 0 0 9px; color: var(--secondary); }
+    p.bullet { margin: 0 0 6px 2px; }
+    .m-br { display: none; }
+    .table-shell {
+      margin: 10px 0 16px;
+      width: 100%;
+      max-width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+    }
+    .table-scroll {
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+    .table-shell.clip-right {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+    .table-shell.clip-left {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+    table { width: max-content; min-width: 100%; border-collapse: collapse; table-layout: auto; font-size: 13px; }
+    th, td {
+      border: 0;
+      border-bottom: 1px solid var(--sand);
+      border-right: 1px solid var(--sand);
+      padding: 11px 14px;
+      text-align: center;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    th:last-child, td:last-child { border-right: 0; }
+    th { background: #7A5B45; color: #fff; font-weight: 800; }
+    td { color: var(--secondary); background: var(--surface); }
+    td:first-child { color: var(--cocoa); font-weight: 800; background: var(--cream); }
+    tbody tr:nth-child(even) td { background: #FBF7F2; }
+    tbody tr:nth-child(even) td:first-child { background: #F3E8DC; }
+    tbody tr:last-child td { border-bottom: 0; }
+    footer.meta { margin-top: 24px; color: var(--secondary); font-size: 13px; }
+    footer.meta p { margin: 0 0 4px; }
+    @media (max-width: 1023px) {
+      .wrap { max-width: 960px; padding: 28px 20px 64px; }
+      table { width: 100%; table-layout: fixed; }
+      th, td {
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: keep-all;
+      }
+    }
+    @media (max-width: 767px) {
+      .wrap { padding: 24px 16px 64px; }
+      .m-br { display: block; }
+      th, td { padding: 8px 8px; line-height: 1.4; }
+      table.cols-wide { min-width: 720px; table-layout: fixed; }
+      table.cols-wide.cols-5 { min-width: 880px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>민감정보 수집·이용 동의서</h1>
+<p>하남시정신건강복지센터(이하 &quot;센터&quot;라 합니다)는 「하남이네 링펫」 서비스 제공을 위해 이용자의 정신건강 상태와 관련된 정보 또는 정신건강 상태를 추론할 수 있는 정보를 수집·이용할 수 있습니다.</p>
+<p>해당 정보는 일반 개인정보보다 민감하게 보호되어야 하는 정보이므로, 센터는 이용자에게 민감정보 수집·이용에 관한 내용을 별도로 안내하고 동의를 받고자 합니다.</p>
+<p>본 동의서는 하남이네 링펫에서 처리하는 민감정보의 수집·이용 목적, 항목, 보유기간, 동의 거부권 및 거부 시 제한사항을 안내하기 위한 문서입니다.</p>
+<h2>제1조 (민감정보의 수집·이용 목적)</h2>
+<p>센터는 다음의 목적을 위하여 민감정보를 수집·이용합니다. 수집한 민감정보는 아래 목적 이외의 용도로 이용하지 않습니다.</p>
+<div class="table-shell">
+    <table>
+      <colgroup>
+        <col style="width:38%" />
+        <col style="width:62%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>목적</th>
+          <th>내용</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>마음일기 기능 제공</td>
+          <td>이용자가 선택한 감정과 작성한 일기 내용을 저장하고 다시 확인할 수 있도록 제공</td>
+        </tr>
+        <tr>
+          <td>자가보고식 평가 제공</td>
+          <td>이용자가 직접 응답한 설문 결과를 바탕으로 현재 마음 상태를 참고할 수 있도록 평가 결과 제공</td>
+        </tr>
+        <tr>
+          <td>AI 반려동물 대화 제공</td>
+          <td>이용자가 AI 반려동물과 대화하며 감정,<span class="m-br"></span> 고민, 일상 등을 표현할 수 있도록 제공</td>
+        </tr>
+        <tr>
+          <td>기록 조회 및<span class="m-br"></span> 관리</td>
+          <td>마음일기, 자가보고식 평가 결과,<span class="m-br"></span> AI 대화기록을 다시 확인하거나 삭제할 수 있도록 제공</td>
+        </tr>
+        <tr>
+          <td>상담기관 연락처 안내</td>
+          <td>서비스 화면에서 정신건강 상담기관 및<span class="m-br"></span> 위기상담 연락처 안내</td>
+        </tr>
+        <tr>
+          <td>서비스 안정화 및<span class="m-br"></span> 오류 대응</td>
+          <td>AI 응답 실패, 오류,<span class="m-br"></span> 접속 장애 등 서비스 품질 문제 확인 및 개선</td>
+        </tr>
+        <tr>
+          <td>서비스 운영 및<span class="m-br"></span> 품질 개선</td>
+          <td>비식별 또는 통계 형태의 이용 현황 분석 및 기능 개선</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+<h2>제2조 (수집·이용하는 민감정보 항목)</h2>
+<p>센터는 다음 정보를 민감정보 또는 민감정보에 준하는 정보로 수집·이용합니다.</p>
+<div class="table-shell">
+    <table class="cols-wide">
+      <colgroup>
+        <col style="width:22%" />
+        <col style="width:46%" />
+        <col style="width:32%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>수집·이용 항목</th>
+          <th>수집 시점</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>마음일기 정보</td>
+          <td>감정 태그, 감정 선택값, 마음일기 작성 텍스트,<span class="m-br"></span> 작성일시, 수정·삭제 이력</td>
+          <td>마음일기 작성 및<span class="m-br"></span> 이용 시</td>
+        </tr>
+        <tr>
+          <td>자가보고식 평가 정보</td>
+          <td>평가 도구명, 문항 응답값, 결과 점수,<span class="m-br"></span> 결과 구간, 결과 문구, 평가 완료일시</td>
+          <td>자가보고식 평가 이용 시</td>
+        </tr>
+        <tr>
+          <td>AI 반려동물 대화 정보</td>
+          <td>이용자가 입력한 대화 내용, AI 반려동물의 응답 내용,<span class="m-br"></span> 대화 일시, 대화 맥락, 응답 성공·실패 상태</td>
+          <td>AI 반려동물 대화 이용 시</td>
+        </tr>
+        <tr>
+          <td>정서 상태 관련 정보</td>
+          <td>이용자가 직접 입력하거나 선택한 기분, 감정, 스트레스,<span class="m-br"></span> 불안, 외로움, 고민 등 마음 상태 관련 표현</td>
+          <td>관련 기능 이용 시</td>
+        </tr>
+        <tr>
+          <td>위기상담 안내 관련 정보</td>
+          <td>자가보고식 평가 결과 화면 또는 서비스 화면에서 상담기관 연락처가 노출되는 경우의 화면 표시 정보</td>
+          <td>연락처 안내 화면 표시 시</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+<h2>제3조 (민감정보의 보유 및 이용기간)</h2>
+<p>센터는 민감정보를 다음 기간 동안 보유·이용하며, 보유기간 경과 또는 처리 목적 달성 시 지체 없이 파기합니다.</p>
+<div class="table-shell">
+    <table class="cols-wide">
+      <colgroup>
+        <col style="width:26%" />
+        <col style="width:37%" />
+        <col style="width:37%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>항목</th>
+          <th>보유 및 이용기간</th>
+          <th>비고</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>마음일기</td>
+          <td>회원 탈퇴 시 또는 이용자가 설정 &gt; 기록 관리에서 마음일기 초기화를 한 때까지</td>
+          <td>삭제 시 처음 상태로 되돌아가며 복구되지 않음</td>
+        </tr>
+        <tr>
+          <td>자가보고식 평가 결과</td>
+          <td>회원 탈퇴 시 또는 이용자가 설정 &gt; 기록 관리에서 마음검사 초기화를 한 때까지</td>
+          <td>삭제 시 처음 상태로 되돌아가며 복구되지 않음</td>
+        </tr>
+        <tr>
+          <td>AI 대화기록</td>
+          <td>회원 탈퇴 시 또는 이용자가 설정 &gt; 기록 관리에서 대화 기록 삭제를 한 때까지</td>
+          <td>삭제 시 복구되지 않음</td>
+        </tr>
+        <tr>
+          <td>서비스 이용기록 및<span class="m-br"></span> 접속로그</td>
+          <td>관련 법령 및<span class="m-br"></span> 개인정보처리방침에서 정한 기간까지</td>
+          <td>접속IP 등 일반 이용기록 포함</td>
+        </tr>
+        <tr>
+          <td>부정이용 방지 기록</td>
+          <td>생성일로부터 1년</td>
+          <td>서비스 부정이용 방지 목적</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+<h2>제4조 (AI 반려동물 대화 정보의 처리)</h2>
+<p>AI 반려동물 대화 기능은 이용자의 일상적인 감정 표현과 마음관리를 보조하기 위한 기능입니다.</p>
+<p class="bullet">· 이용자가 입력한 대화 내용은 AI 응답 생성을 위해 ChatGPT API 등 외부 AI 서비스로 전송될 수 있습니다.</p>
+<p class="bullet">· AI 대화 내용은 AI 반려동물 응답 생성, 대화 내역 조회, 오류 대응, 서비스 운영 목적으로 처리됩니다.</p>
+<p class="bullet">· AI 대화 내용은 하남이네 링펫 자체 모델 학습, 외부 AI 모델 학습, 광고 또는 마케팅 목적으로 사용하지 않습니다.</p>
+<p class="bullet">· AI 반려동물의 응답은 항상 정확하거나 완전하지 않을 수 있으며, 전문 상담, 의학적 진단 또는 치료를 대체하지 않습니다.</p>
+<h2>제5조 (자가보고식 평가 정보의 처리)</h2>
+<p>자가보고식 평가는 이용자가 직접 응답한 문항을 바탕으로 현재 마음 상태를 참고할 수 있도록 돕는 기능입니다.</p>
+<p class="bullet">· 자가보고식 평가 결과는 의학적 진단, 치료 판단 또는 전문 상담 결과를 의미하지 않습니다.</p>
+<p class="bullet">· 평가 문항, 점수 산정 방식, 결과 문구는 하남시정신건강복지센터가 정한 기준에 따라 제공됩니다.</p>
+<p class="bullet">· 평가 결과에 따라 상담기관 연락처가 화면에 안내될 수 있습니다.</p>
+<p class="bullet">· 하남이네 링펫은 자가보고식 평가 결과를 근거로 이용자의 정보를 상담기관, 보호자, 경찰, 소방, 의료기관 등에 자동 전송하지 않습니다.</p>
+<h2>제6조 (위기상담 연락처 안내와 민감정보 처리)</h2>
+<p>하남이네 링펫은 이용자가 필요할 때 도움을 받을 수 있도록 서비스 화면에서 위기상담 연락처를 안내할 수 있습니다.</p>
+<p class="bullet">· 서비스는 이용자가 작성한 마음일기 또는 AI 대화 내용을 분석하여 위기 상황을 자동으로 감지·판단하지 않습니다.</p>
+<p class="bullet">· 자가보고식 평가는 이용자 본인이 입력한 문항 응답의 점수가 사전에 정의된 기준에 해당하는 경우 결과 화면에 위기상담 연락처를 안내할 수 있습니다.</p>
+<p class="bullet">· 센터는 위기상담 연락처를 안내하는 데 그치며, 이용자의 동의 없이 개인정보를 경찰, 소방, 의료기관 등 외부기관에 제공하거나 긴급구조에 직접 개입하지 않습니다.</p>
+<p class="bullet">· 연락처 열람 이후 상담 또는 신고 여부는 이용자 본인의 선택에 따릅니다.</p>
+<h2>제7조 (민감정보 처리업무의 위탁 및 국외 이전)</h2>
+<p>하남이네 링펫은 서비스 제공을 위해 일부 민감정보 처리업무를 외부 서비스 또는 수탁자에게 위탁할 수 있으며, Google Firebase 및 OpenAI 등 해외 사업자의 서비스를 이용하는 과정에서 일부 정보가 국외로 이전될 수 있습니다.</p>
+<div class="table-shell">
+    <table class="cols-wide">
+      <colgroup>
+        <col style="width:26%" />
+        <col style="width:37%" />
+        <col style="width:37%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>수탁자 또는 이전받는 자</th>
+          <th>처리 목적</th>
+          <th>처리될 수 있는 정보</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>맨인블록 주식회사</td>
+          <td>HNHP 앱 개발·운영 및<span class="m-br"></span> 서버·데이터베이스 유지보수</td>
+          <td>서비스 운영에 필요한 마음일기,<span class="m-br"></span> 자가보고식 평가 결과, AI 대화기록 등</td>
+        </tr>
+        <tr>
+          <td>Google LLC(Firebase)</td>
+          <td>인증, 데이터베이스 운영,<span class="m-br"></span> 서버리스 함수 실행, 오류 로그 수집</td>
+          <td>익명 식별자, 닉네임, 마음일기,<span class="m-br"></span> 자가보고식 평가 결과, AI 대화기록 등</td>
+        </tr>
+        <tr>
+          <td>OpenAI 및<span class="m-br"></span> 관련 서비스 제공사</td>
+          <td>ChatGPT API 기반 AI 반려동물 대화 응답 생성</td>
+          <td>AI 대화 요청 내용,<span class="m-br"></span> 이용자 발화, 필요한 대화 맥락</td>
+        </tr>
+        <tr>
+          <td>비앤아이(주)</td>
+          <td>이용약관·개인정보처리방침 등 정책 문서 게시용 웹페이지 유지관리</td>
+          <td>HNHP 앱 내 마음일기, AI 대화,<span class="m-br"></span> 자가보고식 평가 데이터에는 접근하지 않음</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+<p>위탁 및 국외 이전에 관한 자세한 내용은 「하남이네 링펫 개인정보처리방침」을 따릅니다.</p>
+<h2>제8조 (민감정보 수집·이용 동의 거부권)</h2>
+<p>이용자는 민감정보 수집·이용에 동의하지 않을 권리가 있습니다.</p>
+<p>다만 하남이네 링펫의 주요 기능은 마음일기, 자가보고식 평가, AI 반려동물 대화 등 민감정보 처리를 전제로 제공되므로, 민감정보 수집·이용에 동의하지 않는 경우 다음 기능의 이용이 제한될 수 있습니다.</p>
+<p class="bullet">· 마음일기 작성 및 조회</p>
+<p class="bullet">· 자가보고식 평가 진행 및 결과 확인</p>
+<p class="bullet">· AI 반려동물 대화</p>
+<p class="bullet">· 이용자 기록 저장 및 기록 가져오기</p>
+<p class="bullet">· 이용자 맞춤형 마음관리 경험 제공</p>
+<p>민감정보 수집·이용에 동의하지 않더라도 센터 및 위기상담 연락처 등 일반 안내 정보는 확인할 수 있습니다.</p>
+<h2>제9조 (동의 철회 및 삭제 요청)</h2>
+<p>이용자는 언제든지 민감정보 수집·이용 동의를 철회하거나 민감정보 삭제를 요청할 수 있습니다.</p>
+<p class="bullet">· 앱 내 설정 또는 기록 관리 메뉴에서 일부 기록을 삭제 또는 초기화할 수 있습니다.</p>
+<p class="bullet">· 회원탈퇴 시 익명 계정과 관련 기록이 삭제될 수 있습니다.</p>
+<p class="bullet">· 센터가 안내하는 문의처를 통해 개인정보 열람, 정정, 삭제, 처리정지, 동의철회를 요청할 수 있습니다.</p>
+<p class="bullet">· 삭제가 완료된 정보는 복구되지 않을 수 있습니다.</p>
+<p class="bullet">· 법령상 보관이 필요한 정보는 해당 기간 동안 별도로 보관될 수 있습니다.</p>
+<h2>제10조 (동의 확인)</h2>
+<p>본인은 하남이네 링펫이 위와 같이 민감정보를 수집·이용하는 것에 대해 안내받았으며, 해당 내용을 확인하였습니다.</p>
+<div class="table-shell">
+    <table>
+      <colgroup>
+        <col style="width:38%" />
+        <col style="width:62%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>내용</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>동의 항목</td>
+          <td>민감정보 수집<span class="m-br"></span> 이용 동의</td>
+        </tr>
+        <tr>
+          <td>수집·이용 주체</td>
+          <td>하남시정신건강복지센터</td>
+        </tr>
+        <tr>
+          <td>서비스명</td>
+          <td>하남이네 링펫</td>
+        </tr>
+        <tr>
+          <td>시행일</td>
+          <td>2026년 8월 26일</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+    <footer class="meta">
+      <p>공고일자: 2026년 8월 26일</p>
+      <p>시행일자: 2026년 8월 26일</p>
+      <p>버전: v1.0</p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var EDGE = 8;
+      function scrollerOf(shell) {
+        var scroller = shell.querySelector(":scope > .table-scroll");
+        if (scroller) return scroller;
+        scroller = document.createElement("div");
+        scroller.className = "table-scroll";
+        while (shell.firstChild) scroller.appendChild(shell.firstChild);
+        shell.appendChild(scroller);
+        return scroller;
+      }
+      function updateTableClip(shell) {
+        var scroller = scrollerOf(shell);
+        var canScroll = scroller.scrollWidth - scroller.clientWidth > 2;
+        var first = scroller.querySelector("th:first-child");
+        var last = scroller.querySelector("th:last-child");
+        var box = shell.getBoundingClientRect();
+        var atStart = true;
+        var atEnd = true;
+        if (canScroll && first && last) {
+          atStart = first.getBoundingClientRect().left >= box.left - EDGE;
+          atEnd = last.getBoundingClientRect().right <= box.right + EDGE;
+        }
+        shell.classList.toggle("clip-left", canScroll && !atStart);
+        shell.classList.toggle("clip-right", canScroll && !atEnd);
+      }
+      function updateAll() {
+        document.querySelectorAll(".table-shell").forEach(updateTableClip);
+      }
+      function bind() {
+        document.querySelectorAll(".table-shell").forEach(function (shell) {
+          if (shell.dataset.clipBound) return;
+          shell.dataset.clipBound = "1";
+          var scroller = scrollerOf(shell);
+          function onMove() { updateTableClip(shell); }
+          scroller.addEventListener("scroll", onMove, { passive: true });
+          scroller.addEventListener("scrollend", onMove);
+          scroller.addEventListener("touchend", function () {
+            onMove();
+            setTimeout(onMove, 160);
+          }, { passive: true });
+        });
+        updateAll();
+      }
+      bind();
+      window.addEventListener("resize", updateAll);
+    })();
+  </script>
+</body>
+</html>

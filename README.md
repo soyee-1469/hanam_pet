@@ -13,32 +13,20 @@ npm start
 - `a` — Android 에뮬레이터
 - `w` — 웹
 
-## 웹 배포 (Vercel · 화면 공유용)
+## 웹 배포
 
-**배포 URL:** https://hanam-pet.vercel.app  
-
-`main`에 푸시하면 **Vercel이 자동 배포**합니다.  
-(GitHub Actions + Secrets 방식이 아니라, Vercel ↔ GitHub 직연동)
-
-### 최초 1회만 (아직 연결 안 돼 있으면)
-
-1. https://vercel.com 로그인  
-2. **Add New Project** → GitHub `soyee-1469/hanam_pet` Import  
-3. Framework: **Other**  
-4. Build Command: `npx expo export -p web`  
-5. Output Directory: `dist`  
-6. Deploy  
-
-이후부터는 `main` 푸시만 하면 자동 반영됩니다.  
-연결 확인: Vercel 프로젝트 → **Settings → Git**
+Vercel(`hanam-pet.vercel.app`)은 현재 **사주 저장소**에 연결되어 있습니다.  
+하남펫 약관·개인정보 문서는 Vercel이 아니라 GitHub에서 올립니다. 경로는 [`docs/legal.md`](./docs/legal.md).
 
 ```bash
-# 로컬에서 빌드만 확인
+# 로컬에서 웹 빌드만 확인
 npm run export:web
 npx serve dist
 ```
 
-Chrome에서 배포 URL을 열고 피그마 확장으로 화면을 붙이면 됩니다.
+## 이용약관 · 개인정보 문서
+
+첨부 Word 원문 그대로의 HTML / JSON은 `public/legal/` 에 있습니다. 목록은 [`docs/legal.md`](./docs/legal.md).
 
 ## 현재 구현
 

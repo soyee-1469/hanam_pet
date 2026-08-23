@@ -1,0 +1,62 @@
+{
+  "note": "문서 4개(terms/privacy/privacy-consent/sensitive-consent)에 같은 규칙을 씁니다. 문서 JSON에는 문구만 있고, 색·표 규칙은 이 파일입니다. 앱은 WebView 없이 네이티브로 그리면 됩니다. PC는 표를 넓게 써서 한 줄로 두고, 모바일만 목적·항목을 및·쉼표에서 두 줄로 접습니다. 태블릿은 칸 너비에 맞게 자연 줄바꿈합니다. 모바일에서는 앞칸을 좁히고 항목 여백을 줄입니다. 3칸 이상은 표만 가로로 밉니다. 가로로 밀리는 표는 잘린 쪽 모서리만 직각으로 두고, 시작·끝에 보이는 모서리는 라운드합니다.",
+  "webView": false,
+  "colors": {
+    "cocoa": "#7A5B45",
+    "textSecondary": "#8E6F5C",
+    "background": "#F8F4EF",
+    "surface": "#FFFFFF",
+    "cream": "#F6EFE5",
+    "line": "#D9C7BA",
+    "sand": "#E9DCCF",
+    "rowEven": "#FBF7F2",
+    "rowEvenFirst": "#F3E8DC",
+    "tableHeaderBg": "#7A5B45",
+    "tableHeaderText": "#FFFFFF"
+  },
+  "type": {
+    "fontFamily": "Pretendard or system",
+    "letterSpacing": -0.2,
+    "titleSize": 24,
+    "articleSize": 16,
+    "bodySize": 15,
+    "tableSize": 13
+  },
+  "table": {
+    "align": "center",
+    "verticalAlign": "middle",
+    "equalColumnWidth": true,
+    "horizontalScroll": true,
+    "scrollTarget": "tableOnly",
+    "wrapAt": [", ", "·", " 및 ", " / "],
+    "keepParenthesesTogether": true,
+    "noClip": true,
+    "noPageHorizontalScroll": true,
+    "headerCocoa": true,
+    "firstColumnCream": true,
+    "zebraRows": true,
+    "radius": 16,
+    "scrollAwareRadius": true,
+    "scrollEndEdgePx": 8,
+    "responsive": {
+      "mobileMax": 767,
+      "tabletMax": 1023,
+      "desktopMin": 1024,
+      "itemLines": {
+        "mobile": 2,
+        "tablet": "natural",
+        "desktop": 1
+      },
+      "desktopNowrap": true,
+      "mobileCellPadding": 8,
+      "mobileMinTableWidth": 720,
+      "firstColumnNarrow": true
+    }
+  },
+  "contentFiles": [
+    "terms.json",
+    "privacy.json",
+    "privacy-consent.json",
+    "sensitive-consent.json"
+  ]
+}

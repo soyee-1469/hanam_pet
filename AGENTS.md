@@ -4,6 +4,8 @@ Read the exact versioned docs at https://docs.expo.dev/versions/v57.0.0/ before 
 
 # Production deploy
 
-https://hanam-pet.vercel.app deploys from **`main` only**.
-When a UI/UX change is ready to verify, merge to `main` (do not leave it only on a draft PR).
-Do not wait for the user to say “deploy”.
+Vercel (`hanam-pet.vercel.app`) is currently connected to the **saju** repo, not this one.
+Do not assume `main` on `hanam_pet` deploys to Vercel.
+
+Legal HTML/JSON for 하남펫 is in `public/legal/` and is published from GitHub (see `docs/legal.md`).
+When those docs are ready, merge to `main` so GitHub Pages / raw URLs stay on the default branch.

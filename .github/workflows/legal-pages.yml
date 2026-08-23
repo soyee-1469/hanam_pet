@@ -1,0 +1,35 @@
+# Vercel은 사주 저장소에 연결되어 있으므로
+# 하남펫 약관 HTML/JSON은 GitHub Pages로 올립니다.
+name: Legal GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/legal/**'
+      - '.github/workflows/legal-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: legal-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public/legal
+      - id: deployment
+        uses: actions/deploy-pages@v4

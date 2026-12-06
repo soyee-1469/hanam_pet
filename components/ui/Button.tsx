@@ -42,6 +42,7 @@ export function PrimaryButton({
       }}
       android_ripple={{ color: 'transparent' }}
       style={({ pressed }) => [
+        styles.primaryPressable,
         pressed && !disabled && styles.pressed,
         disabled && styles.disabledWrap,
         style,
@@ -133,10 +134,14 @@ const styles = StyleSheet.create({
   disabledWrap: {
     opacity: 1,
   },
+  primaryPressable: {
+    maxWidth: '100%',
+  },
   primaryInner: {
     height: 56,
     width: '100%',
     borderRadius: 16,
+    paddingHorizontal: 20,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: Colors.buttonPrimaryBg,
@@ -163,6 +168,8 @@ const styles = StyleSheet.create({
   primaryText: {
     ...TypeStyle.button,
     color: Colors.buttonPrimaryText,
+    textAlign: 'center',
+    maxWidth: '100%',
   },
   primaryTextUnselected: {
     color: Colors.textSecondary,

@@ -55,9 +55,14 @@ export function PrimaryButton({
           showUnselected && styles.primaryUnselected,
           disabled && styles.primaryDisabled,
         ]}
+        dataSet={{ fit: 'btn' }}
         collapsable={false}
       >
         <Text
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.75}
+          dataSet={{ fit: 'label' }}
           style={[
             styles.primaryText,
             showUnselected && styles.primaryTextUnselected,
@@ -135,6 +140,8 @@ const styles = StyleSheet.create({
     opacity: 1,
   },
   primaryPressable: {
+    alignSelf: 'stretch',
+    width: '100%',
     maxWidth: '100%',
   },
   primaryInner: {
@@ -167,6 +174,7 @@ const styles = StyleSheet.create({
   },
   primaryText: {
     ...TypeStyle.button,
+    lineHeight: 24,
     color: Colors.buttonPrimaryText,
     textAlign: 'center',
     maxWidth: '100%',
@@ -193,7 +201,9 @@ const styles = StyleSheet.create({
   },
   secondaryText: {
     ...TypeStyle.button,
+    lineHeight: 24,
     color: Colors.buttonSecondaryText,
+    textAlign: 'center',
   },
   secondaryTextDisabled: {
     color: Colors.inactiveText,

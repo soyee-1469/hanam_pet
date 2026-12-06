@@ -64,7 +64,7 @@ export function AttendanceDoneDialog({
 
 const styles = StyleSheet.create({
   card: {
-    alignItems: 'center',
+    alignItems: 'stretch',
     paddingTop: 28,
     paddingBottom: 22,
     paddingHorizontal: Layout.screenPaddingH,

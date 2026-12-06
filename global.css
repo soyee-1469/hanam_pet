@@ -60,3 +60,17 @@ button:focus {
   outline: none !important;
   box-shadow: none !important;
 }
+
+/*
+ * Primary 버튼 라벨이 알약보다 길면 글자를 줄여 양끝이 둥근 모서리에 잘리지 않게 한다.
+ * cqw는 패딩 안쪽 너비. 출석 CTA(약 11.8em)가 16px에서 넘치면 12px까지 줄어든다.
+ */
+[data-fit='btn'] {
+  container-type: inline-size;
+}
+
+[data-fit='label'] {
+  font-size: clamp(12px, 7.4cqw, 16px) !important;
+  line-height: 1.45 !important;
+  white-space: nowrap !important;
+}

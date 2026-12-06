@@ -55,9 +55,14 @@ export function PrimaryButton({
           showUnselected && styles.primaryUnselected,
           disabled && styles.primaryDisabled,
         ]}
+        dataSet={{ fit: 'btn' }}
         collapsable={false}
       >
         <Text
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.75}
+          dataSet={{ fit: 'label' }}
           style={[
             styles.primaryText,
             showUnselected && styles.primaryTextUnselected,
